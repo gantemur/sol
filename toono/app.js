@@ -58,7 +58,6 @@
       spdM3600: '−1 цаг/сек', spd1: 'Бодит', spd60: '1 мин/сек', spd600: '10 мин/сек', spd3600: '1 цаг/сек',
       viewNoteToono: 'Тоононы голоос доош харсан мэт: голд шал, дараа нь хана, унь, гадна хүрээ нь тооно. Гэрэл тасралтгүй шилжинэ; тоононы ойролцоо хэсэг томорч харагдана.',
       viewNotePlan: 'Дээрээс харсан зураг: шал, унийг (дээврийг тунгалаг гэж) дээрээс, ханыг шалны эргэн тойронд дэлгэсэн. Унин дээрх гэрлийг зураасаар тэмдэглэв.',
-      readings: 'Арван хоёр цаг — дөрвөн уншлага',
       h40: ':40 хуваарь', h40s: 'тогтсон цагаар (23:40, 01:40, …)',
       hSolar: 'Жинхэнэ нарны', hSolars: 'үд нь Морин цагийн дунд',
       hDir: 'Гэрийн зүг', hDirs: 'гэрэл аль хэсэгт буусан',
@@ -76,7 +75,6 @@
       gerTitle: 'Гэр', size: 'Хэмжээ', size4: '4 ханатай', size5: '5 ханатай', size6: '6 ханатай',
       urkh: 'Өрх', urkhOpen: 'Нээлттэй', urkhHalf: 'Хагас нээлттэй', door: 'Хаалганы чиг (°)', uniCount: 'Унины тоо',
       diam: 'Шалны диаметр (м)', wallH: 'Ханын өндөр (м)', toonoH: 'Тоононы өндөр (м)', toonoD: 'Тоононы диаметр (м)',
-      gerNote: 'Хэмжээнүүд ойролцоо; өөрийн гэрийнхээр засаж болно.',
       badPlace: 'Өргөрөг −89…89°, уртраг −180…180° байх ёстой.', badGer: 'Гэрийн хэмжээ буруу.',
       lgPatch: 'Нарны гэрэл', lgPatchPlan: 'Шал, хана дээрх гэрэл', lgRoofPatch: 'Унин дээрх гэрэл',
       lgToday: 'Гэрлийн зам', lgSectors: ':40 хил (энэ өдөр)', lgRiseSet: 'Нар мандах, жаргах', lgSundial: 'Нарны цагийн шугам',
@@ -85,11 +83,10 @@
       compass: ['Х', 'З', 'У', 'Б'],
       helpTitle: 'Тайлбар',
       help: [
-        '<p><b>Юуг харуулдаг вэ?</b> Тооно бол гэрийн оройн хэвтээ дугуй нүх. Нарны гэрэл түүгээр орж унь, хана, шалан дээр толбо болж, нар хөдлөхөд гэрийн дотор тойрон гүйнэ. Тооно цэг биш, өргөн дугуй тул нар намхан үед (өглөө эрт, орой) гэрэл унин дээр, тоононы эсрэг талд буудаг.</p>',
-        '<p><b>Хоёр зураг.</b> <i>Тоононоос</i>: тоононы голоос доош харсан мэт — голд шал, түүнийг тойрон хана, унь, хамгийн гадна хүрээ нь тооно. Гэрэл үүрээр тоононы хүрээнд гарч, униар ханын толгой руу, ханаар доош, үд дунд хойморт хүрнэ — ардын «тоононд туссан гэрэл — Бар–Туулай, унины толгойноос ханын толгой — Луу–Могой, хойморт — Морь» гэсэнтэй ижил дараалал. Голоос зай нь нарны өндрийг заана (гадна хүрээ 0°, төв 90°). <i>Дээрээс</i>: хэлбэр, хэмжээ үнэн боловч унь ба ханан дээрх гэрэл тасарч харагдана.</p>',
-        '<p><b>Дөрвөн уншлага.</b> (1) <i>:40 хуваарь</i> — толь бичгийн Хулгана 23:40–01:40, Морь 11:40–13:40 гэх мэт, сонгосон бүсийн цагаар. (2) <i>Жинхэнэ нарны</i> — Морин цагийн дунд нь жинхэнэ үд. (3) <i>Гэрийн зүг</i> — гэрийг 30°-ын 12 тогтмол хэсэгт хувааж, гэрэл аль хэсэгт буусныг (нар зүүн тийш байхад гэрэл баруун талд — Туулай); улирлаар урт нь өөрчлөгддөг тэгш бус цаг. (4) <i>Нар мандахаас</i> — өдөр, шөнийг тус бүр 6 хувааж, Туулай нар мандахад эхэлнэ гэсэн таамаглал.</p>',
-        '<p><b>Нэмэлт шугам.</b> «Энэ өдрийн :40 хуваарь» нь нар мандахаас жаргах хүртэл :40 цаг бүрд гэрэл аль чигт байгааг гэрийн голоос татсан шугамаар харуулж, гэрийг тухайн өдрийн хэсгүүдэд хуваана (нар мандах, жаргах нь улбар шар). «Нар мандахаас эхэлсэн хуваарь» нь өдрийн гэгээтэй хугацааг 6 тэнцүү хувааж, Туулайг нар мандахад эхлүүлсэн хэсгүүд (ногоон). Өдрийн гулсуурыг хөдөлгөхөд хэсгүүд улирлаар хэрхэн нээгдэж, хумигдахыг (нарны хурд) харж, тогтмол 12 зүгтэй харьцуулж болно. «Энэ өдрийн гэрлийн зам» дээр унь ба ханын толгой нэг цэг байх үед цэгэн шугамаар холбосон. «Нарны цагийн шугам» жинхэнэ нарны хоёр цагийн хилийг жилийн турш харуулна: шалан дээр тэд гэрийн голоос биш, тоононоос дэлхийн тэнхлэгтэй параллель татсан шугам шалтай огтлолцох цэгээс (хаалганы ойролцоо, ягаан цэг) шулуунаар салаална. «Дээрээс» зураг дээр шугамууд ханаар ханын толгой хүртэл, «Тоононоос» зураг дээр хана, униар тооно хүртэл үргэлжилнэ.</p>',
-        '<p><b>Загварын хязгаар.</b> Тэгш шал, босоо цилиндр хана, шулуун конус дээвэр; тооно нь зузаангүй нээлттэй дугуй (хөндлөвч, багана, яндангийн сүүдэр тооцоогүй). Нарны байрлал NOAA/Meeus аргаар (~1 минут), агаар мандлын хугарлыг тооцоогүй. Хаалгаар орох гэрэл харуулаагүй. Хэмжээнүүд ойролцоо.</p>'
+        '<p>Тооноор орсон нарны гэрэл унь, хана, шалан дээр гэрэлт толбо болж тусаад, өдрийн турш гэр дотуур аажмаар шилждэг. Гэрэл үүрээр тоононы хүрээнд гарч, униар ханын толгой руу, ханаар доош бууж, үд дунд хойморт хүрнэ. Гэрэл тоононд тусах үеийг бар, туулай, унины толгойноос ханын толгой хүртэл явах үеийг луу, могой, хойморт хүрэх үеийг морь гэдэг яриа бий. Өглөө эрт, орой нар нам байхад гэрэл унин дээр, нарны эсрэг талд тусна. Тооно цэг биш, өргөн дугуй нүх тул толбо нь тоононы хэмжээтэй бөгөөд заримдаа унь, хана хоёрт хуваагдан тусна.</p>',
+        '<p>(1) <i>:40 хуваарь</i>: толь бичигт байдаг Хулгана 23:40–01:40, Морь 11:40–13:40 гэх мэт хуваарь, сонгосон цагийн бүсийн цагаар. (2) <i>Жинхэнэ нарны</i>: жинхэнэ үд морин цагийн яг дунд байхаар. (3) <i>Гэрийн зүг</i>: гэрийн тойргийг 12 тэнцүү хэсэгт хувааж, гэрэл аль хэсэгт буусныг уншина (жишээ нь гэрэл баруун талд байвал туулай). Эдгээр нь улирлаар урт нь өөрчлөгддөг тэгш бус цаг. (4) <i>Нар мандахаас</i>: нар мандахад туулай цаг эхэлдэг гэсэн таамаглалаар өдөр, шөнийг тус бүрд нь 6 тэнцүү хуваана.</p>',
+        '<p><b>Нэмэлт шугам.</b> «Энэ өдрийн :40 хуваарь» нь нар мандахаас жаргах хүртэл :40 цаг бүрд гэрэл аль чигт байгааг гэрийн голоос татсан шугамаар харуулж, гэрийг тухайн өдрийн хэсгүүдэд хуваана (нар мандах, жаргах үеийнх нь улбар шар). «Нар мандахаас эхэлсэн хуваарь» нь өдрийн гэгээтэй хугацааг 6 тэнцүү хувааж, туулай цагийг нар мандахад эхлүүлсэн хэсгүүд (ногоон). Өдрийн гулсуурыг хөдөлгөвөл хэсгүүд улирлаар хэрхэн нээгдэж, хумигдахыг харж, тогтмол 12 зүгтэй харьцуулж болно. «Энэ өдрийн гэрлийн зам» дээр унь, ханын толгойн нийлэх нэг цэг «Дээрээс» зураг дээр хоёр газар харагддаг тул тэдгээрийг хорголон шугамаар холбосон. «Нарны цагийн шугам» жинхэнэ нарны цагийн хилүүдийг харуулна. Шалан дээр эдгээр шугам голомтоос биш, тоононы голд Алтан гадас харагдах цэгээс (хаалганы ойролцоо, ягаан цэг) салаалж гарна. «Дээрээс» зураг дээр шугамууд ханаар ханын толгой хүртэл, «Тоононоос» зураг дээр хана, униар тооно хүртэл үргэлжилнэ.</p>',
+        '<p><b>Загварын нарийвчлал.</b> Гэрийн ханыг босоо цилиндр, дээврийг шулуун конус, тоононы нүхийг зузаангүй дугуй гэж үзсэн (хөндлөвч, багана, яндангийн сүүдрийг тооцоогүй). Нарны байрлалыг NOAA/Meeus аргаар 1 минутын нарийвчлалтай тооцсон. Агаар мандал дахь гэрлийн хугарлыг тооцоогүй. Хаалгаар орох гэрлийг харуулаагүй.</p>'
       ]
     },
     en: {
@@ -99,7 +96,6 @@
       spdM3600: '−1 h/s', spd1: 'Real time', spd60: '1 min/s', spd600: '10 min/s', spd3600: '1 h/s',
       viewNoteToono: 'As if looking down from the centre of the toono: floor in the middle, then the wall, the roof poles (uni), and the toono rim as the outer circle. The light moves without breaks; the area near the toono is enlarged.',
       viewNotePlan: 'Plan from above: floor and roof poles seen from above (roof treated as transparent), wall unfolded around the floor. Light on the roof poles is hatched.',
-      readings: 'The twelve hours — four readings',
       h40: ':40 convention', h40s: 'fixed clock times (23:40, 01:40, …)',
       hSolar: 'True solar', hSolars: 'noon in the middle of Horse',
       hDir: 'Ger direction', hDirs: 'where the light falls',
@@ -117,7 +113,6 @@
       gerTitle: 'Ger', size: 'Size', size4: '4 lattice walls', size5: '5 lattice walls', size6: '6 lattice walls',
       urkh: 'Roof flap (urkh)', urkhOpen: 'Open', urkhHalf: 'Half open', door: 'Door direction (°)', uniCount: 'Number of uni',
       diam: 'Floor diameter (m)', wallH: 'Wall height (m)', toonoH: 'Toono height (m)', toonoD: 'Toono diameter (m)',
-      gerNote: 'Approximate dimensions; adjust to a real ger.',
       badPlace: 'Latitude must be −89…89° and longitude −180…180°.', badGer: 'Invalid ger dimensions.',
       lgPatch: 'Sunlight', lgPatchPlan: 'Light on floor or wall', lgRoofPatch: 'Light on roof poles',
       lgToday: 'Path of the light', lgSectors: ':40 boundaries (this day)', lgRiseSet: 'Sunrise, sunset', lgSundial: 'Sundial lines',
@@ -126,11 +121,10 @@
       compass: ['N', 'E', 'S', 'W'],
       helpTitle: 'Explanation',
       help: [
-        '<p><b>What it shows.</b> The toono is the round opening at the top of a ger. Sunlight passes through it and makes a bright patch on the roof poles (uni), wall and floor, which travels around the inside as the Sun moves. Because the toono is a wide disk, not a point, a low Sun (early morning, evening) puts the light on the uni opposite the Sun.</p>',
-        '<p><b>Two pictures.</b> <i>From the toono</i>: as if looking down from the centre of the toono: floor in the middle, then the wall, the uni, and the toono rim as the outer circle. At sunrise the light appears at the rim, slides down the uni to the wall head, down the wall, and reaches the khoimor at noon, the same sequence as the folk description (light on the toono for Tiger–Rabbit, uni heads to wall head for Dragon–Snake, khoimor for Horse). Distance from the centre shows the Sun\'s altitude (outer circle 0°, centre 90°). <i>From above</i>: true shapes and sizes, but the light breaks between the uni and the wall.</p>',
-        '<p><b>Four readings.</b> (1) <i>:40 convention</i>: Mouse 23:40–01:40, Horse 11:40–13:40 and so on, as in Mongolian dictionaries, on the chosen zone\'s clock. (2) <i>True solar</i>: Horse centred on true noon. (3) <i>Ger direction</i>: twelve fixed 30° sectors of the ger, read by where the light falls (Sun in the east puts the light in the west: Rabbit); unequal, seasonal hours. (4) <i>From sunrise</i>: daylight and night each split into six, with Rabbit beginning at sunrise (a hypothesis).</p>',
-        '<p><b>Extra lines.</b> "Today\'s :40 sectors" draws, from sunrise to sunset, a line from the centre in the direction of the light at each :40 time, dividing the ger into this day\'s sectors (sunrise and sunset in orange). "Sunrise-based sectors" split the daylight into six equal parts with Rabbit beginning at sunrise (green). Moving the day slider shows how the sectors open and close with the seasons (the Sun\'s speed across the ger), for comparison with the twelve fixed sectors. On "Today\'s path of the light", where the light passes from the uni to the wall the same position appears twice in the plan view; a dotted line joins the two. "Sundial lines" show the true solar double-hour boundaries for the whole year: on the floor they are straight lines fanning out not from the centre but from where the line through the toono parallel to the Earth\'s axis meets the floor (near the door, magenta dot). In the plan view they continue up the wall to the wall head; in the "From the toono" view, over the wall and uni to the toono.</p>',
-        '<p><b>Model limits.</b> Flat floor, vertical cylindrical wall, straight conical roof; the toono is a thin open disk (crossbars, columns and stovepipe shadows ignored). Solar position from the NOAA/Meeus formulae (about a minute), no refraction. Light through the door is not shown. Dimensions are approximate.</p>'
+        '<p>Sunlight entering through the toono makes a bright patch on the roof poles (uni), the wall and the floor, and moves slowly around the inside of the ger during the day. At dawn the light appears at the toono rim, slides down the uni to the wall head, down the wall, and reaches the khoimor at noon. A traditional saying calls the time when the light is on the toono Tiger and Rabbit, from the uni heads to the wall head Dragon and Snake, and on the khoimor Horse. In the early morning and evening, with the Sun low, the light falls on the uni, opposite the Sun. The toono is a wide round opening, not a point, so the patch is as large as the toono and is sometimes split between the uni and the wall.</p>',
+        '<p>(1) <i>:40 convention</i>: Mouse 23:40–01:40, Horse 11:40–13:40 and so on, as in Mongolian dictionaries, on the chosen zone\'s clock. (2) <i>True solar</i>: true noon exactly in the middle of Horse. (3) <i>Ger direction</i>: the ger divided into twelve equal sectors, read by where the light falls (for example, light on the west side is Rabbit). These are unequal hours whose length changes with the season. (4) <i>From sunrise</i>: daylight and night each divided into six equal parts, on the hypothesis that Rabbit begins at sunrise.</p>',
+        '<p><b>Extra lines.</b> "This day\'s :40 sectors" draws, from sunrise to sunset, a line from the centre in the direction of the light at each :40 time, dividing the ger into this day\'s sectors (sunrise and sunset in orange). "Sunrise-based sectors" split the daylight into six equal parts with Rabbit beginning at sunrise (green). Moving the day slider shows how the sectors open and close with the seasons, for comparison with the twelve fixed sectors. On "This day\'s path of the light", the point where the uni meets the wall head appears twice in the plan view, so the two are joined by a dotted line. "Sundial lines" show the true solar hour boundaries. On the floor they fan out not from the hearth but from the point where the Pole Star (Altan Gadas) is seen in the middle of the toono (near the door, magenta dot). In the plan view they continue up the wall to the wall head, and in the "From the toono" view over the wall and uni to the toono.</p>',
+        '<p><b>Model accuracy.</b> The wall is taken as a vertical cylinder, the roof as a straight cone and the toono opening as a thin disk (crossbars, columns and stovepipe shadows are ignored). The Sun\'s position is computed with the NOAA/Meeus formulae to about a minute. Atmospheric refraction is not included. Light through the door is not shown.</p>'
       ]
     }
   };
@@ -141,7 +135,7 @@
     lang: 'mn', view: 'plan', t: Date.now(), live: true, playing: false, speed: 600,
     lat: 47.92, lon: 106.92, tz: 'Asia/Ulaanbaatar', place: 'ub',
     ger: { ...E.PRESETS[5] }, doorAz: 180, urkh: 'full',
-    ov: { uni: true, labels: true, wedges: true, sectors: false, temporal: false, path: false, sundial: false }
+    ov: { uni: true, labels: false, wedges: false, sectors: false, temporal: false, path: false, sundial: false }
   };
   const tr = k => (T[state.lang][k] !== undefined ? T[state.lang][k] : (T.en[k] !== undefined ? T.en[k] : k));
   const pad = n => String(n).padStart(2, '0');
