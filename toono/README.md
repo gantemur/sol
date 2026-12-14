@@ -1,6 +1,6 @@
 # Ger sun clock · Гэрийн наран цаг
 
-Status: alpha (v0.6), published for live testing.
+Status: alpha (v0.6.1), published for live testing.
 
 Sunlight entering a Mongolian ger through the toono (the open crown ring of the
 roof) makes a bright patch that travels across the roof poles, wall and floor
