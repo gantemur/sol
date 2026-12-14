@@ -1,6 +1,6 @@
 # Ger sun clock · Гэрийн наран цаг
 
-Status: alpha (v0.5), published for live testing.
+Status: alpha (v0.6), published for live testing.
 
 Sunlight entering a Mongolian ger through the toono (the open crown ring of the
 roof) makes a bright patch that travels across the roof poles, wall and floor
@@ -41,8 +41,8 @@ Two views, switched under the drawing:
   centre sits at 90° minus the solar altitude; the area near the rim is
   enlarged, so early light looks like a wide crescent.
 
-Extra lines, under "Нэмэлт шугам": roof poles (uni) and part names (on by
-default, can be hidden), the 12 fixed 30° sectors (on), and, off by default:
+Extra lines, under "Нэмэлт шугам": roof poles (uni, on by default), and, off by
+default: part names, the 12 fixed 30° sectors and the following.
 
 - **This day's :40 sectors:** from sunrise to sunset, a line from the centre in
   the direction of the light at each :40 time (sunrise and sunset in orange),
