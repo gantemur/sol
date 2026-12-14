@@ -7,9 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Гэрийн наран цаг · Sol</title>
-  <link rel="stylesheet" href="style.css?v=0.5">
-  <script defer src="engine.js?v=0.5"></script>
-  <script defer src="app.js?v=0.5"></script>
+  <link rel="stylesheet" href="style.css?v=0.6">
+  <script defer src="engine.js?v=0.6"></script>
+  <script defer src="app.js?v=0.6"></script>
   <!-- Aggregate, cookie-free visits; see /sol/docs/ANALYTICS.md. -->
   <script>
     if (location.hostname === "gantemur.github.io") {
@@ -79,7 +79,6 @@
 
     <section class="side">
       <table class="hours">
-        <caption data-i="readings">Арван хоёр цаг — дөрвөн уншлага</caption>
         <tbody id="hours"></tbody>
       </table>
       <p id="sunLine" class="note"></p>
@@ -98,8 +97,8 @@
       <details>
         <summary data-i="overlays">Нэмэлт шугам</summary>
         <label class="check"><input type="checkbox" id="ovUni" checked><span data-i="ovUni">Унь</span></label>
-        <label class="check"><input type="checkbox" id="ovLabels" checked><span data-i="ovLabels">Гэрийн хэсгийн нэр</span></label>
-        <label class="check"><input type="checkbox" id="ovWedges" checked><span data-i="ovWedges">Гэрийн 12 тогтмол зүг</span></label>
+        <label class="check"><input type="checkbox" id="ovLabels"><span data-i="ovLabels">Гэрийн хэсгийн нэр</span></label>
+        <label class="check"><input type="checkbox" id="ovWedges"><span data-i="ovWedges">Гэрийн 12 тогтмол зүг</span></label>
         <label class="check"><input type="checkbox" id="ovSectors"><span data-i="ovSectors">Энэ өдрийн :40 хуваарь (гэрт)</span></label>
         <label class="check"><input type="checkbox" id="ovTemporal"><span data-i="ovTemporal">Энэ өдрийн нар мандахаас эхэлсэн хуваарь (гэрт)</span></label>
         <label class="check"><input type="checkbox" id="ovPath"><span data-i="ovPath">Энэ өдрийн гэрлийн зам</span></label>
@@ -129,7 +128,6 @@
           <label><span data-i="toonoH">Тоононы өндөр (м)</span><input id="toonoH" type="number" min="0.6" max="8" step="0.05"></label>
           <label><span data-i="toonoD">Тоононы диаметр (м)</span><input id="toonoD" type="number" min="0.2" max="4" step="0.05"></label>
         </div>
-        <p class="note" data-i="gerNote">Хэмжээнүүд ойролцоо.</p>
       </details>
 
       <details class="help">
