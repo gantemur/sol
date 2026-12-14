@@ -247,7 +247,7 @@
     }
     // In a continuous layout the image of the aperture boundary already
     // outlines the whole lit region, across surfaces.
-    if (L.continuous) return [{ surf: seq.every(e => e.surf === seq[0].surf) ? seq[0].surf : 'mixed', pts: seq.map(e => e.net) }];
+    if (L.continuous) return [{ surf: seq.every(e => e.surf === seq[0].surf) ? seq[0].surf : 'mixed', surfs: [...new Set(seq.map(e => e.surf))], pts: seq.map(e => e.net) }];
     const start = seq.findIndex(e => e.enterFrom);
     if (start < 0) return [{ surf: seq[0].surf, pts: seq.map(e => e.net) }];
     const runs = []; let cur = null;
@@ -454,7 +454,7 @@
   function validZone(tz) { try { zoneParts(tz, 0); return true; } catch (e) { return false; } }
 
   return {
-    VERSION: '0.6.1', D2R, R2D, OBLIQUITY, MOUSE, TIGER, RABBIT, HORSE, ROOSTER, mod,
+    VERSION: '0.6.2', D2R, R2D, OBLIQUITY, MOUSE, TIGER, RABBIT, HORSE, ROOSTER, mod,
     solar, sunVector, sunState, halfDayArc,
     PRESETS, validateGer, roofSlant, netMax, layout, trace, toNet, traceCentre, apertureBoundary, patch, sweep,
     declinationPath, hourLine, sundialLine, temporalLine, floorHourLine, sunEvents,

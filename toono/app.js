@@ -63,8 +63,7 @@
       hDir: 'Гэрийн зүг', hDirs: 'гэрэл аль хэсэгт буусан',
       hTemp: 'Нар мандахаас', hTemps: 'нар мандахад Туулай цаг эхэлнэ',
       polar: 'туйлын өдөр/шөнө',
-      sunUp: (alt, surf) => `Нар ${alt}° өндөрт · гэрэл ${surf} дээр`, sunDown: 'Нар жаргасан — гэрэл тусахгүй',
-      floor: 'шал', wall: 'хана', roof: 'унь', mixed: 'унь, хана',
+      sunUp: (alt, list) => `Нар ${alt}° өндөрт · гэрэл ${list.map((s, i) => (i === list.length - 1 ? { roof: 'унин', wall: 'ханан', floor: 'шалан' } : { roof: 'унь', wall: 'хана', floor: 'шал' })[s]).join(', ')} дээр`, sunDown: 'Нар жаргасан — гэрэл тусахгүй',
       monthDay: (mo, d) => `${mo}-р сарын ${d}`,
       placeTitle: 'Байршил', grpAimag: 'Аймгийн төв', grpAbroad: 'Гадаад', preset: 'Газар', custom: 'Бусад', zone: 'Цагийн бүс', deviceZone: 'төхөөрөмж',
       lat: 'Өргөрөг (°, хойд +)', lon: 'Уртраг (°, зүүн +)',
@@ -76,7 +75,7 @@
       urkh: 'Өрх', urkhOpen: 'Нээлттэй', urkhHalf: 'Хагас нээлттэй', door: 'Хаалганы чиг (°)', uniCount: 'Унины тоо',
       diam: 'Шалны диаметр (м)', wallH: 'Ханын өндөр (м)', toonoH: 'Тоононы өндөр (м)', toonoD: 'Тоононы диаметр (м)',
       badPlace: 'Өргөрөг −89…89°, уртраг −180…180° байх ёстой.', badGer: 'Гэрийн хэмжээ буруу.',
-      lgPatch: 'Нарны гэрэл', lgPatchPlan: 'Шал, хана дээрх гэрэл', lgRoofPatch: 'Унин дээрх гэрэл',
+      lgPatch: 'Нарны гэрэл', lgPatchPlan: 'Шал, ханан дээрх гэрэл', lgRoofPatch: 'Унин дээрх гэрэл',
       lgToday: 'Гэрлийн зам', lgSectors: ':40 хил (энэ өдөр)', lgRiseSet: 'Нар мандах, жаргах', lgSundial: 'Нарны цагийн шугам',
       lgTemporal: 'Нар мандахаас эхэлсэн хил',
       lblWall: 'хана', lblRoof: 'унь', lblToono: 'тооно', lblKhoimor: 'хоймор', lblDoor: 'хаалга',
@@ -101,8 +100,7 @@
       hDir: 'Ger direction', hDirs: 'where the light falls',
       hTemp: 'From sunrise', hTemps: 'Rabbit hour begins at sunrise',
       polar: 'polar day/night',
-      sunUp: (alt, surf) => `Sun ${alt}° high · light on the ${surf}`, sunDown: 'Sun is down — no light',
-      floor: 'floor', wall: 'wall', roof: 'roof poles', mixed: 'roof poles and wall',
+      sunUp: (alt, list) => { const n = list.map(s => ({ roof: 'roof poles', wall: 'wall', floor: 'floor' })[s]); return `Sun ${alt}° high · light on the ${n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]}`; }, sunDown: 'Sun is down — no light',
       monthDay: (mo, d) => `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1]} ${d}`,
       placeTitle: 'Location', grpAimag: 'Aimag centres', grpAbroad: 'Abroad', preset: 'Place', custom: 'Other', zone: 'Time zone', deviceZone: 'device',
       lat: 'Latitude (°, north +)', lon: 'Longitude (°, east +)',
@@ -396,8 +394,8 @@
             ctx.strokeStyle = '#d97a00'; ctx.lineWidth = 1.5; ctx.stroke();
           }
         }
-        const surfs = new Set(polys.map(q => q.surf));
-        lightOn = surfs.size > 1 || surfs.has('mixed') ? 'mixed' : polys[0].surf;
+        const on = new Set(polys.flatMap(q => q.surfs || [q.surf]));
+        lightOn = ['roof', 'wall', 'floor'].filter(s => on.has(s));
       }
     } else disk(M, 'rgba(30,40,70,0.28)');
 
@@ -417,7 +415,7 @@
     ];
     $('hours').innerHTML = rows.map(([a, b, i]) =>
       `<tr><td>${tr(a)}<small>${tr(b)}</small></td><td>${i === null ? tr('polar') : animal(i)}</td></tr>`).join('');
-    $('sunLine').textContent = st.alt > 0 ? tr('sunUp')(st.alt.toFixed(0), tr(lightOn || 'floor')) : tr('sunDown');
+    $('sunLine').textContent = st.alt > 0 ? tr('sunUp')(st.alt.toFixed(0), lightOn && lightOn.length ? lightOn : ['floor']) : tr('sunDown');
     const doy = dayOfYear(p);
     if (document.activeElement !== $('timeSlider')) $('timeSlider').value = clockMin;
     $('dateSlider').max = daysInYear(p.y);
