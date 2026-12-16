@@ -54,6 +54,8 @@
     mn: {
       title: TOOL.title.mn, hourWord: 'цаг', canvasLabel: 'Гэрийн дотор тусах нарны гэрэл',
       play: 'Явуулах', pause: 'Зогсоох', time: 'Цаг', date: 'Өдөр', now: 'Одоо',
+      zoomOut: 'Холдуулах', zoomIn: 'Ойртуулах', resetView: 'Анхны өнцгөөр харах',
+      viewNote3d: 'Чирэх буюу сумтай товчоор эргүүлнэ. Хулганы дугуй эсвэл хоёр хуруугаар томруулж, багасгана.',
       viewLabel: 'Харах', viewToono: 'Тоононоос', viewPlan: 'Дээрээс', speed: 'Хурд',
       spdM3600: '−1 цаг/сек', spd1: 'Бодит', spd60: '1 мин/сек', spd600: '10 мин/сек', spd3600: '1 цаг/сек',
       viewNoteToono: 'Тоононы голоос доош харсан мэт: голд шал, дараа нь хана, унь, гадна хүрээ нь тооно. Гэрэл тасралтгүй шилжинэ; тоононы ойролцоо хэсэг томорч харагдана.',
@@ -91,6 +93,8 @@
     en: {
       title: TOOL.title.en, hourWord: 'hour', canvasLabel: 'Sunlight through the toono inside a ger',
       play: 'Play', pause: 'Pause', time: 'Time', date: 'Day', now: 'Now',
+      zoomOut: 'Zoom out', zoomIn: 'Zoom in', resetView: 'Reset view',
+      viewNote3d: 'Drag or use arrow keys to rotate. Scroll or pinch to zoom.',
       viewLabel: 'View', viewToono: 'From the toono', viewPlan: 'From above', speed: 'Speed',
       spdM3600: '−1 h/s', spd1: 'Real time', spd60: '1 min/s', spd600: '10 min/s', spd3600: '1 h/s',
       viewNoteToono: 'As if looking down from the centre of the toono: floor in the middle, then the wall, the roof poles (uni), and the toono rim as the outer circle. The light moves without breaks; the area near the toono is enlarged.',
@@ -130,7 +134,7 @@
   // ------------------------------------------------------------- State ---
   const browserZone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })();
   const state = {
-    lang: 'mn', view: 'plan', t: Date.now(), live: true, playing: false, speed: 600,
+    lang: 'mn', view: '3d', t: Date.now(), live: true, playing: false, speed: 600,
     lat: 47.92, lon: 106.92, tz: 'Asia/Ulaanbaatar', place: 'ub',
     ger: { ...E.PRESETS[5] }, doorAz: 180, urkh: 'full',
     ov: { uni: true, labels: false, wedges: false, sectors: false, temporal: false, path: false, sundial: false }
@@ -148,15 +152,21 @@
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
     document.querySelectorAll('[data-i]').forEach(e => { e.textContent = tr(e.dataset.i); });
     document.querySelectorAll('[data-i-label]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.iLabel)));
+    for (const b of $('camera').querySelectorAll('button')) b.title = b.getAttribute('aria-label');
     $('helpBody').innerHTML = tr('help').join('');
     fillPlaces(); fillZones(); updatePlayButton();
     try { localStorage.setItem('sol-lang', state.lang); } catch (e) { /* storage unavailable */ }
     invalidate(); render();
   }
   function setView(v) {
-    state.view = v === 'plan' ? 'plan' : 'toono';
+    state.view = ['plan', 'toono'].includes(v) ? v : '3d';
+    const orbit = state.view === '3d';
+    $('camera').hidden = !orbit;
+    canvas.classList.toggle('orbit', orbit);
+    canvas.tabIndex = orbit ? 0 : -1;
+    canvas.setAttribute('role', orbit ? 'group' : 'img');
     document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
-    invalidate(); render();
+    invalidate(); resize();
   }
 
   function fillPlaces() {
@@ -193,7 +203,7 @@
     const p = localParts();
     const key = JSON.stringify([state.lat, state.lon, state.tz, state.ger, state.view, state.ov, p.y, p.mo, p.d]);
     if (cache && cache.key === key) return cache;
-    const g = state.ger, v = state.view, out = { key };
+    const g = state.ger, v = state.view === '3d' ? 'plan' : state.view, out = { key };
     const dayStart = E.zonedToUtc(state.tz, p.y, p.mo, p.d, 0, 0);
     if (state.ov.path) {
       const minutes = []; for (let m = 0; m <= 1440; m += 3) minutes.push(m);
@@ -247,7 +257,7 @@
         let up = false;
         for (let dd = -E.OBLIQUITY; dd <= E.OBLIQUITY && !up; dd += 0.5) up = E.sunVector(state.lat * E.D2R, H * E.D2R, dd * E.D2R)[2] > 0;
         if (!up) continue;
-        const lines = E.sundialLine(state.lat, H, g, v, v === 'plan');
+        const lines = E.sundialLine(state.lat, H, g, v, state.view === 'plan');
         const pts = lines.flat();
         if (!pts.length) continue;
         const end = pts.reduce((a, b) => (b.rho > a.rho ? b : a));
@@ -265,18 +275,32 @@
 
   // ---------------------------------------------------------- Drawing ---
   const canvas = $('ger'), ctx = canvas.getContext('2d');
-  let cssSize = 560;
+  let cssSize = 560, width, height;
+  const scene = window.Ger3D(canvas, $('camera'), () => state.view === '3d', drawScene);
+  function drawScene() {
+    const sun = E.sunState(state.t, state.lat, state.lon);
+    const patches = E.patch(sun.s, state.ger, state.urkh, state.doorAz, 'plan') || [];
+    scene.draw({ width, height, state, sun, patches, overlays: overlays(), tr, animal });
+    return { sun, surfaces: ['roof', 'wall', 'floor'].filter(s => patches.some(q => q.surf === s)) };
+  }
   function resize() {
     const w = canvas.parentElement.clientWidth - 8;
     cssSize = Math.max(260, Math.min(640, w, Math.round(window.innerHeight * 0.62)));
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(cssSize * dpr); canvas.height = Math.round(cssSize * dpr);
-    canvas.style.width = cssSize + 'px'; canvas.style.height = cssSize + 'px';
+    width = state.view === '3d' ? w : cssSize;
+    height = state.view === '3d' ? Math.round(w * 0.78) : cssSize;
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     render();
   }
 
   function render() {
+    if (state.view === '3d') {
+      const { sun, surfaces } = drawScene();
+      renderInfo(sun, surfaces);
+      return;
+    }
     const g = state.ger, S = cssSize, cx = S / 2, cy = S / 2;
     const L = E.layout(g, state.view), M = L.max;
     const fontPx = Math.max(11, Math.round(S / 44));
@@ -422,12 +446,12 @@
     if (document.activeElement !== $('dateSlider')) $('dateSlider').value = doy;
     $('timeOut').textContent = `${pad(p.h)}:${pad(p.mi)}`;
     $('dateOut').textContent = `${p.y} · ${tr('monthDay')(p.mo, p.d)}`;
-    $('viewNote').textContent = tr(state.view === 'toono' ? 'viewNoteToono' : 'viewNotePlan');
+    $('viewNote').textContent = tr({ '3d': 'viewNote3d', plan: 'viewNotePlan', toono: 'viewNoteToono' }[state.view]);
     renderLegend();
   }
 
   function renderLegend() {
-    const items = state.view === 'toono' ? [['patch', '', 'lgPatch']] : [['patch', '', 'lgPatchPlan'], ['roofpatch', '', 'lgRoofPatch']];
+    const items = state.view !== 'plan' ? [['patch', '', 'lgPatch']] : [['patch', '', 'lgPatchPlan'], ['roofpatch', '', 'lgRoofPatch']];
     if (state.ov.sectors) items.push(['line', 'border-color:#1d5f9c', 'lgSectors'], ['line', 'border-color:#d97a00', 'lgRiseSet']);
     if (state.ov.path) items.push(['line', 'border-color:#1f6fb2', 'lgToday']);
     if (state.ov.temporal) items.push(['line', 'border-color:#2c8a4f', 'lgTemporal']);
@@ -528,12 +552,10 @@
     let saved = null; try { saved = localStorage.getItem('sol-lang'); } catch (e) { /* ignore */ }
     const requested = params.get('lang');
     state.lang = ['mn', 'en'].includes(requested) ? requested : (['mn', 'en'].includes(saved) ? saved : 'mn');
-    if (params.get('view') === 'toono') state.view = 'toono';
     showPlace(); showGer(); bind();
     $('speed').value = String(state.speed);
-    setView(state.view);
+    setView(params.get('view'));
     setLanguage(state.lang);
-    resize();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

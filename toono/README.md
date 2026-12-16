@@ -1,6 +1,6 @@
 # Ger sun clock · Гэрийн наран цаг
 
-Status: alpha (v0.6.2), published for live testing.
+Status: alpha (v0.7.0).
 
 Sunlight entering a Mongolian ger through the toono (the open crown ring of the
 roof) makes a bright patch that travels across the roof poles, wall and floor
@@ -27,9 +27,17 @@ English with the selector or `?lang=en`.
 
 ## Drawing
 
-Two views, switched under the drawing:
+Three views, switched above the drawing:
 
-- **From above** (default, `?view=plan`): the floor and the roof (treated as
+- **3D** (default, `?view=3d`): drag horizontally to orbit or vertically to
+  tilt. Zoom with the wheel, pinch, or −/+ buttons. With the canvas focused,
+  use the arrow keys and −/+. Home or ↺ resets the camera. The near wall and
+  rafters fade to reveal the interior. The red threshold marks the door and
+  the compass points north. The camera moves independently of the clock and
+  door direction. Turn on the fixed sectors to see animal names.
+  `ger3d.js` projects the engine's floor, wall and roof coordinates with an
+  orthographic camera. The yellow patch stays visible through the structure.
+- **From above** (`?view=plan`): the floor and the roof (treated as
   transparent) in plan, the toono as the small central circle and the uni as
   spokes; the wall is unfolded around the floor (foot inside, head outside).
   Shapes and sizes are true; light on the uni is hatched. The light breaks
@@ -58,7 +66,7 @@ default: part names, the 12 fixed 30° sectors and the following.
   where each hour plane through the toono meets the ger. On the floor they are
   straight lines from the polar-axis foot near the door (dot); they continue up
   the wall to the wall head in the plan view, and over the wall and uni to the
-  toono in the toono view. Hours the Sun never reaches at that latitude are
+  toono in the 3D and toono views. Hours the Sun never reaches at that latitude are
   left out.
 
 ## The four hour readouts
