@@ -39,7 +39,6 @@ label.inline select{width:auto;min-height:38px;padding:4px 8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:22px;border-top:2.5px solid}
 .legend i.patch{border:0;height:11px;width:16px;background:#ffc93a;border-radius:3px;outline:1px solid #d97a00}
-.legend i.roofpatch{border:0;height:11px;width:16px;border-radius:3px;outline:1px solid #b35a00;background:repeating-linear-gradient(45deg,rgba(255,150,30,.55) 0 4px,rgba(160,70,0,.8) 4px 5px)}
 .hours{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid #dccbb0;border-radius:10px;font-size:.92rem}
 .hours caption{text-align:left;font-weight:600;padding:0 0 6px}
 .hours td{padding:8px 10px;border-top:1px solid #efe4d1}
@@ -70,3 +69,4 @@ canvas.orbit:active{cursor:grabbing}
   .camera:not([hidden]){gap:3px}
   .camera button{width:33px}
 }
+#sky{border-radius:8px 8px 0 0;margin-bottom:4px}

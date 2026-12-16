@@ -54,12 +54,13 @@
     mn: {
       title: TOOL.title.mn, hourWord: 'цаг', canvasLabel: 'Гэрийн дотор тусах нарны гэрэл',
       play: 'Явуулах', pause: 'Зогсоох', time: 'Цаг', date: 'Өдөр', now: 'Одоо',
+      horizon: 'Тэнгэрийн хаяа', sunAz: 'Азимут', sunAlt: 'Өндөр',
       zoomOut: 'Холдуулах', zoomIn: 'Ойртуулах', resetView: 'Анхны өнцгөөр харах',
       viewNote3d: 'Чирэх буюу сумтай товчоор эргүүлнэ. Хулганы дугуй эсвэл хоёр хуруугаар томруулж, багасгана.',
       viewLabel: 'Харах', viewToono: 'Тоононоос', viewPlan: 'Дээрээс', speed: 'Хурд',
       spdM3600: '−1 цаг/сек', spd1: 'Бодит', spd60: '1 мин/сек', spd600: '10 мин/сек', spd3600: '1 цаг/сек',
-      viewNoteToono: 'Тоононы голоос доош харсан мэт: голд шал, дараа нь хана, унь, гадна хүрээ нь тооно. Гэрэл тасралтгүй шилжинэ; тоононы ойролцоо хэсэг томорч харагдана.',
-      viewNotePlan: 'Дээрээс харсан зураг: шал, унийг (дээврийг тунгалаг гэж) дээрээс, ханыг шалны эргэн тойронд дэлгэсэн. Унин дээрх гэрлийг зураасаар тэмдэглэв.',
+      viewNoteToono: 'Тоононы голоос 180° өргөн өнцгөөр доош харж байна. Голд шал, түүнийг тойроод хана, унь, хамгийн захад тоононы хүрээ харагдана.',
+      viewNotePlan: 'Эгц дээрээс харж байна. Ханын доод ирмэг шалтай, дээд ирмэг уньтай нийлнэ. Доторхыг харуулахын тулд унийг бүдэгрүүлэв.',
       h40: ':40 хуваарь', h40s: 'тогтсон цагаар (23:40, 01:40, …)',
       hSolar: 'Жинхэнэ нарны', hSolars: 'үд нь Морин цагийн дунд',
       hDir: 'Гэрийн зүг', hDirs: 'гэрэл аль хэсэгт буусан',
@@ -77,7 +78,7 @@
       urkh: 'Өрх', urkhOpen: 'Нээлттэй', urkhHalf: 'Хагас нээлттэй', door: 'Хаалганы чиг (°)', uniCount: 'Унины тоо',
       diam: 'Шалны диаметр (м)', wallH: 'Ханын өндөр (м)', toonoH: 'Тоононы өндөр (м)', toonoD: 'Тоононы диаметр (м)',
       badPlace: 'Өргөрөг −89…89°, уртраг −180…180° байх ёстой.', badGer: 'Гэрийн хэмжээ буруу.',
-      lgPatch: 'Нарны гэрэл', lgPatchPlan: 'Шал, ханан дээрх гэрэл', lgRoofPatch: 'Унин дээрх гэрэл',
+      lgPatch: 'Нарны гэрэл',
       lgToday: 'Гэрлийн зам', lgSectors: ':40 хил (энэ өдөр)', lgRiseSet: 'Нар мандах, жаргах', lgSundial: 'Нарны цагийн шугам',
       lgTemporal: 'Нар мандахаас эхэлсэн хил',
       lblWall: 'хана', lblRoof: 'унь', lblToono: 'тооно', lblKhoimor: 'хоймор', lblDoor: 'хаалга',
@@ -86,19 +87,20 @@
       help: [
         '<p>Тооноор орсон нарны гэрэл унь, хана, шалан дээр гэрэлт толбо болж тусаад, өдрийн турш гэр дотуур аажмаар шилждэг. Гэрэл үүрээр тоононы хүрээнд гарч, униар ханын толгой руу, ханаар доош бууж, үд дунд хойморт хүрнэ. Гэрэл тоононд тусах үеийг бар, туулай, унины толгойноос ханын толгой хүртэл явах үеийг луу, могой, хойморт хүрэх үеийг морь гэдэг яриа бий. Тооно өөрөө цэг биш, өргөн дугуй тул өглөө эрт болон орой нар нам үед гэрэл унин дээр гардаг.</p>',
         '<p>(1) <i>:40 хуваарь</i>: Хулгана 23:40–01:40, Морь 11:40–13:40 гэх мэт хуваарь, сонгосон цагийн бүсийн цагаар. (2) <i>Жинхэнэ нарны</i>: жинхэнэ үд морин цагийн яг дунд байхаар. (3) <i>Гэрийн зүг</i>: гэрийн тойргийг 12 тэнцүү хэсэгт хувааж, гэрэл аль хэсэгт буусныг уншина (жишээ нь гэрэл баруун талд байвал туулай). Эдгээр нь улирлаар урт нь өөрчлөгддөг тэгш бус цаг. (4) <i>Нар мандахаас</i>: нар мандахад туулай цаг эхэлдэг гэсэн таамаглалаар өдөр, шөнийг тус бүрд нь 6 тэнцүү хуваана.</p>',
-        '<p><b>Нэмэлт шугам.</b> «Энэ өдрийн :40 хуваарь» нь нар мандахаас жаргах хүртэл :40 цаг бүрд гэрэл аль чигт байгааг гэрийн голоос татсан шугамаар харуулж, гэрийг тухайн өдрийн хэсгүүдэд хуваана (нар мандах, жаргах үеийнх нь улбар шар). «Нар мандахаас эхэлсэн хуваарь» нь өдрийн гэгээтэй хугацааг 6 тэнцүү хувааж, туулай цагийг нар мандахад эхлүүлсэн хэсгүүд (ногоон). Өдрийн гулсуурыг хөдөлгөвөл хэсгүүд улирлаар хэрхэн нээгдэж, хумигдахыг харж, тогтмол 12 зүгтэй харьцуулж болно. «Энэ өдрийн гэрлийн зам» дээр унь, ханын толгойн нийлэх нэг цэг «Дээрээс» зураг дээр хоёр газар харагддаг тул тэдгээрийг хорголон шугамаар холбосон. «Нарны цагийн шугам» жинхэнэ нарны цагийн хилүүдийг харуулна. Шалан дээр эдгээр шугам голомтоос биш, тоононы голд Алтан гадас харагдах цэгээс (хаалганы ойролцоо, ягаан цэг) салаалж гарна. «Дээрээс» зураг дээр шугамууд ханаар ханын толгой хүртэл, «Тоононоос» зураг дээр хана, униар тооно хүртэл үргэлжилнэ.</p>',
-        '<p><b>Загварын нарийвчлал.</b> Гэрийн ханыг босоо цилиндр, дээврийг шулуун конус, тоононы нүхийг зузаангүй дугуй гэж үзсэн. Нарны байрлалыг NOAA/Meeus аргаар 1 минутын нарийвчлалтай тооцно. Агаар мандал дахь гэрлийн хугарлыг тооцохгүй. Тоононы хөндлөвч, багана, яндангийн сүүдэр болон хаалгаар орох гэрлийг харуулаагүй.</p>'
+        '<p><b>Нэмэлт шугам.</b> «Энэ өдрийн :40 хуваарь» нь нар мандахаас жаргах хүртэл :40 цаг бүрд гэрэл аль чигт байгааг гэрийн голоос татсан шугамаар харуулж, гэрийг тухайн өдрийн хэсгүүдэд хуваана (нар мандах, жаргах үеийнх нь улбар шар). «Нар мандахаас эхэлсэн хуваарь» нь өдрийн гэгээтэй хугацааг 6 тэнцүү хувааж, туулай цагийг нар мандахад эхлүүлсэн хэсгүүд (ногоон). Өдрийн гулсуурыг хөдөлгөвөл хэсгүүд улирлаар хэрхэн нээгдэж, хумигдахыг харж, тогтмол 12 зүгтэй харьцуулж болно. «Энэ өдрийн гэрлийн зам» нь тоононы төвөөр дайрах цацрагийн замыг харуулна. «Нарны цагийн шугам» жинхэнэ нарны цагийн хилүүдийг харуулна. Шалан дээр эдгээр шугам голомтоос биш, тоононы голд Алтан гадас харагдах цэгээс (хаалганы ойролцоо, ягаан цэг) салаалж гарна. Шугамууд хана, униар тооно хүртэл үргэлжилнэ.</p>',
+        '<p><b>Загварын нарийвчлал.</b> Гэрийн ханыг босоо цилиндр, дээврийг шулуун конус, тоононы нүхийг зузаангүй дугуй гэж үзсэн. Нарны байрлалыг NOAA/Meeus аргаар 1 минутын нарийвчлалтай тооцно. Агаар мандал дахь гэрлийн хугарлыг тооцохгүй. Тоононы мөөр, нумарсан цамхраа, даага, өрх болон хоёр баганын сүүдрийг тооцов. Яндан, тавилгын сүүдэр болон хаалгаар орох гэрлийг харуулаагүй.</p>'
       ]
     },
     en: {
       title: TOOL.title.en, hourWord: 'hour', canvasLabel: 'Sunlight through the toono inside a ger',
       play: 'Play', pause: 'Pause', time: 'Time', date: 'Day', now: 'Now',
+      horizon: 'Horizon', sunAz: 'Azimuth', sunAlt: 'Altitude',
       zoomOut: 'Zoom out', zoomIn: 'Zoom in', resetView: 'Reset view',
       viewNote3d: 'Drag or use arrow keys to rotate. Scroll or pinch to zoom.',
       viewLabel: 'View', viewToono: 'From the toono', viewPlan: 'From above', speed: 'Speed',
       spdM3600: '−1 h/s', spd1: 'Real time', spd60: '1 min/s', spd600: '10 min/s', spd3600: '1 h/s',
-      viewNoteToono: 'As if looking down from the centre of the toono: floor in the middle, then the wall, the roof poles (uni), and the toono rim as the outer circle. The light moves without breaks; the area near the toono is enlarged.',
-      viewNotePlan: 'Plan from above: floor and roof poles seen from above (roof treated as transparent), wall unfolded around the floor. Light on the roof poles is hatched.',
+      viewNoteToono: 'A 180° fisheye looks down from the centre of the toono. From the centre outwards you see the floor, wall, roof poles and crown rim.',
+      viewNotePlan: 'Looking down from above the roof. The wall meets the floor at its inner edge and the rafters at its outer edge. The rafters are translucent.',
       h40: ':40 convention', h40s: 'fixed clock times (23:40, 01:40, …)',
       hSolar: 'True solar', hSolars: 'noon in the middle of Horse',
       hDir: 'Ger direction', hDirs: 'where the light falls',
@@ -116,7 +118,7 @@
       urkh: 'Roof flap (urkh)', urkhOpen: 'Open', urkhHalf: 'Half open', door: 'Door direction (°)', uniCount: 'Number of uni',
       diam: 'Floor diameter (m)', wallH: 'Wall height (m)', toonoH: 'Toono height (m)', toonoD: 'Toono diameter (m)',
       badPlace: 'Latitude must be −89…89° and longitude −180…180°.', badGer: 'Invalid ger dimensions.',
-      lgPatch: 'Sunlight', lgPatchPlan: 'Light on floor or wall', lgRoofPatch: 'Light on roof poles',
+      lgPatch: 'Sunlight',
       lgToday: 'Path of the light', lgSectors: ':40 boundaries (this day)', lgRiseSet: 'Sunrise, sunset', lgSundial: 'Sundial lines',
       lgTemporal: 'Sunrise-based boundaries',
       lblWall: 'wall', lblRoof: 'uni', lblToono: 'toono', lblKhoimor: 'khoimor', lblDoor: 'door',
@@ -125,8 +127,8 @@
       help: [
         '<p>Sunlight entering through the toono makes a bright patch on the roof poles (uni), the wall and the floor, and moves slowly around the inside of the ger during the day. At dawn the light appears at the toono rim, slides down the uni to the wall head, down the wall, and reaches the khoimor at noon. A traditional saying calls the time when the light is on the toono Tiger and Rabbit, from the uni heads to the wall head Dragon and Snake, and on the khoimor Horse. The toono is not a point but a wide disk, so in the early morning and evening, when the Sun is low, the light falls on the uni.</p>',
         '<p>(1) <i>:40 convention</i>: Mouse 23:40–01:40, Horse 11:40–13:40 and so on, on the chosen zone\'s clock. (2) <i>True solar</i>: true noon exactly in the middle of Horse. (3) <i>Ger direction</i>: the ger divided into twelve equal sectors, read by where the light falls (for example, light on the west side is Rabbit). These are unequal hours whose length changes with the season. (4) <i>From sunrise</i>: daylight and night each divided into six equal parts, on the hypothesis that Rabbit begins at sunrise.</p>',
-        '<p><b>Extra lines.</b> "This day\'s :40 sectors" draws, from sunrise to sunset, a line from the centre in the direction of the light at each :40 time, dividing the ger into this day\'s sectors (sunrise and sunset in orange). "Sunrise-based sectors" split the daylight into six equal parts with Rabbit beginning at sunrise (green). Moving the day slider shows how the sectors open and close with the seasons, for comparison with the twelve fixed sectors. On "This day\'s path of the light", the point where the uni meets the wall head appears twice in the plan view, so the two are joined by a dotted line. "Sundial lines" show the true solar hour boundaries. On the floor they fan out not from the hearth but from the point where the Pole Star (Altan Gadas) is seen in the middle of the toono (near the door, magenta dot). In the plan view they continue up the wall to the wall head, and in the "From the toono" view over the wall and uni to the toono.</p>',
-        '<p><b>Model accuracy.</b> The wall is taken as a vertical cylinder, the roof as a straight cone and the toono opening as a thin disk. The Sun\'s position is computed with the NOAA/Meeus formulae to about a minute. Atmospheric refraction is not included. Shadows of the toono crossbars, the columns and the stovepipe, and light through the door, are not shown.</p>'
+        '<p><b>Extra lines.</b> "This day\'s :40 sectors" draws, from sunrise to sunset, a line from the centre in the direction of the light at each :40 time, dividing the ger into this day\'s sectors (sunrise and sunset in orange). "Sunrise-based sectors" split the daylight into six equal parts with Rabbit beginning at sunrise (green). Moving the day slider shows how the sectors open and close with the seasons, for comparison with the twelve fixed sectors. The daily path traces the ray through the centre of the crown. "Sundial lines" show the true solar hour boundaries. On the floor they fan out not from the hearth but from the point where the Pole Star (Altan Gadas) is seen in the middle of the toono (near the door, magenta dot). They continue over the wall and uni to the toono.</p>',
+        '<p><b>Model accuracy.</b> The wall is taken as a vertical cylinder, the roof as a straight cone and the toono opening as a thin disk. The Sun\'s position is computed with the NOAA/Meeus formulae to about a minute. Atmospheric refraction is not included. The arched crown, roof flap and two columns cast shadows. The stovepipe, furnishings and light through the door are omitted.</p>'
       ]
     }
   };
@@ -203,8 +205,13 @@
     const p = localParts();
     const key = JSON.stringify([state.lat, state.lon, state.tz, state.ger, state.view, state.ov, p.y, p.mo, p.d]);
     if (cache && cache.key === key) return cache;
-    const g = state.ger, v = state.view === '3d' ? 'plan' : state.view, out = { key };
+    const g = state.ger, v = 'plan', out = { key };
     const dayStart = E.zonedToUtc(state.tz, p.y, p.mo, p.d, 0, 0);
+    out.sky = [];
+    for (let m = 0; m <= 1440; m += 4) {
+      const { az, alt } = E.sunState(dayStart + m * 60000, state.lat, state.lon);
+      out.sky.push({ az, alt });
+    }
     if (state.ov.path) {
       const minutes = []; for (let m = 0; m <= 1440; m += 3) minutes.push(m);
       out.today = E.sweep(minutes, m => {
@@ -249,7 +256,7 @@
       // True solar double-hour boundaries (Horse centred on noon): the hour
       // planes through the toono. On the floor they are straight lines from
       // the polar-axis foot near the door; they continue up the wall to the
-      // wall head (plan view) or over the uni to the toono (toono view).
+      // wall head, then over the uni to the toono.
       out.sundial = [];
       for (let k = 0; k < 12; k++) {
         const H = -165 + 30 * k, label = `${1 + 2 * k}:00`;
@@ -257,7 +264,7 @@
         let up = false;
         for (let dd = -E.OBLIQUITY; dd <= E.OBLIQUITY && !up; dd += 0.5) up = E.sunVector(state.lat * E.D2R, H * E.D2R, dd * E.D2R)[2] > 0;
         if (!up) continue;
-        const lines = E.sundialLine(state.lat, H, g, v, state.view === 'plan');
+        const lines = E.sundialLine(state.lat, H, g, v, false);
         const pts = lines.flat();
         if (!pts.length) continue;
         const end = pts.reduce((a, b) => (b.rho > a.rho ? b : a));
@@ -275,7 +282,45 @@
 
   // ---------------------------------------------------------- Drawing ---
   const canvas = $('ger'), ctx = canvas.getContext('2d');
-  let cssSize = 560, width, height;
+  let width, height, skyWidth;
+  const sky = $('sky'), skyCtx = sky.getContext('2d');
+  const skyHeight = 90;
+  function drawSky(sun) {
+    const c = skyCtx, w = skyWidth, horizon = 56, day = sun.alt > 0;
+    const X = az => 16 + az / 360 * (w - 32);
+    const Y = alt => horizon - alt * .49;
+    const bg = c.createLinearGradient(0, 0, 0, horizon);
+    bg.addColorStop(0, day ? '#c9e5f6' : '#263854');
+    bg.addColorStop(1, day ? '#fff0c9' : '#536789');
+    c.clearRect(0, 0, w, skyHeight);
+    c.fillStyle = bg; c.fillRect(0, 0, w, horizon);
+    c.save(); c.beginPath(); c.rect(0, 0, w, horizon); c.clip();
+    c.strokeStyle = day ? '#bd5d15' : '#eef0fe';
+    c.setLineDash([4, 3]); c.lineWidth = 1.5; c.beginPath();
+    let prev = null;
+    for (const { az, alt } of overlays().sky) {
+      if (prev === null || Math.abs(prev - az) > 180) c.moveTo(X(az), Y(alt));
+      else c.lineTo(X(az), Y(alt));
+      prev = az;
+    }
+    c.stroke(); c.restore();
+    const x = X(sun.az), y = Y(sun.alt);
+    c.strokeStyle = '#916d42'; c.lineWidth = 1; c.beginPath();
+    c.moveTo(0, horizon); c.lineTo(w, horizon); c.stroke();
+    if (day) {
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x, horizon); c.stroke();
+      c.beginPath(); c.arc(x, y, 7, 0, 2 * Math.PI);
+      c.shadowColor = '#ffac12'; c.shadowBlur = 9;
+      c.fillStyle = '#ffce21'; c.fill(); c.shadowBlur = 0;
+      c.strokeStyle = '#d77b00'; c.stroke();
+    }
+    c.font = '600 11px system-ui'; c.textAlign = 'center'; c.fillStyle = '#684628';
+    for (let i = 0; i <= 4; i++) c.fillText(tr('compass')[i % 4], X(i * 90), 69);
+    const label = tr('horizon') + '   ·   ' + tr('sunAz') + ' ' + Math.round(sun.az) % 360 +
+      '°   ·   ' + tr('sunAlt') + ' ' + sun.alt.toFixed(1) + '°';
+    c.font = '12px system-ui'; c.fillText(label, w / 2, 85, w - 6);
+    sky.setAttribute('aria-label', label);
+  }
   const scene = window.Ger3D(canvas, $('camera'), () => state.view === '3d', drawScene);
   function drawScene() {
     const sun = E.sunState(state.t, state.lat, state.lon);
@@ -285,10 +330,14 @@
   }
   function resize() {
     const w = canvas.parentElement.clientWidth - 8;
-    cssSize = Math.max(260, Math.min(640, w, Math.round(window.innerHeight * 0.62)));
+    const cssSize = Math.max(260, Math.min(640, w, Math.round(window.innerHeight * 0.56)));
     const dpr = window.devicePixelRatio || 1;
+    skyWidth = w;
+    sky.width = Math.round(w * dpr); sky.height = Math.round(skyHeight * dpr);
+    sky.style.width = w + 'px'; sky.style.height = skyHeight + 'px';
+    skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     width = state.view === '3d' ? w : cssSize;
-    height = state.view === '3d' ? Math.round(w * 0.78) : cssSize;
+    height = state.view === '3d' ? Math.round(Math.min(w * .78, Math.max(320, innerHeight * .48))) : cssSize;
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -296,134 +345,9 @@
   }
 
   function render() {
-    if (state.view === '3d') {
-      const { sun, surfaces } = drawScene();
-      renderInfo(sun, surfaces);
-      return;
-    }
-    const g = state.ger, S = cssSize, cx = S / 2, cy = S / 2;
-    const L = E.layout(g, state.view), M = L.max;
-    const fontPx = Math.max(11, Math.round(S / 44));
-    ctx.font = `600 ${fontPx}px system-ui, sans-serif`;
-    const maxName = Math.max(...ANIMALS[state.lang].map(a => ctx.measureText(a).width));
-    const band = Math.max(fontPx * 1.6, maxName * 0.62 + 12);
-    const sc = (S / 2 - band - 4) / M;
-    const P = (rho, az) => [cx + sc * rho * Math.sin(az), cy - sc * rho * Math.cos(az)];
-    const PN = n => P(n.rho, n.az);
-    const rot = (state.doorAz - 180) * D2R, da = state.doorAz * D2R;
-    const st = E.sunState(state.t, state.lat, state.lon);
-    const ov = overlays();
-    const disk = (r, fill) => { ctx.beginPath(); ctx.arc(cx, cy, sc * r, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill(); };
-    const circle = (r, color, w) => { ctx.beginPath(); ctx.arc(cx, cy, sc * r, 0, 2 * Math.PI); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke(); };
-    const spoke = (r0, r1, a) => { const [x0, y0] = P(r0, a), [x1, y1] = P(r1, a); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); };
-
-    ctx.clearRect(0, 0, S, S);
-    const toonoView = state.view === 'toono';
-    // Surfaces.
-    if (toonoView) disk(M, '#e5d3b3');
-    disk(L.wallHead, '#eadbc0');
-    disk(L.floorEdge, '#f7efdf');
-    // Door on the wall.
-    const doorHalf = Math.asin(Math.min(0.9, 0.42 / g.R));
-    const dr0 = L.wallRho(0), dr1 = L.wallRho(Math.min(g.wallH * 0.92, 1.35));
-    ctx.beginPath();
-    ctx.arc(cx, cy, sc * dr1, da - doorHalf - Math.PI / 2, da + doorHalf - Math.PI / 2);
-    ctx.arc(cx, cy, sc * dr0, da + doorHalf - Math.PI / 2, da - doorHalf - Math.PI / 2, true);
-    ctx.closePath(); ctx.fillStyle = '#9b6a43'; ctx.fill();
-    // Uni.
-    if (state.ov.uni) {
-      ctx.strokeStyle = 'rgba(120,85,50,0.38)'; ctx.lineWidth = 0.7; ctx.beginPath();
-      for (let i = 0; i < g.uni; i++) {
-        const a = rot + Math.PI + (i + 0.5) * 2 * Math.PI / g.uni;
-        if (toonoView) spoke(L.wallHead, M, a); else spoke(g.toonoR, g.R, a);
-      }
-      ctx.stroke();
-    }
-    circle(L.floorEdge, '#8c7050', 1.2);
-    circle(L.wallHead, '#8c7050', 1.2);
-    if (toonoView) circle(M, '#5b3d22', 3); else circle(g.toonoR, '#5b3d22', 2.5);
-
-    // Labels of ger parts, quiet.
-    ctx.font = `${fontPx}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const lbl = (rho, key, a, color = '#7a6347') => { const [x, y] = P(rho, a); ctx.fillStyle = color; ctx.fillText(tr(key), x, y); };
-    if (state.ov.labels) {
-      lbl((L.floorEdge + L.wallHead) / 2, 'lblWall', rot + 207 * D2R);
-      lbl(toonoView ? (L.wallHead + M) / 2 : (g.toonoR + g.R) / 2, 'lblRoof', rot + 153 * D2R);
-      lbl(L.floorEdge * 0.62, 'lblKhoimor', rot);
-      lbl((dr0 + dr1) / 2, 'lblDoor', da, '#fff6e8');
-      lbl(toonoView ? M - 0.075 * M : g.toonoR + 0.1 * M, 'lblToono', rot + 234 * D2R, '#5b3d22');
-      ctx.fillStyle = '#a08a6c';
-      tr('compass').forEach((c, i) => { const [x, y] = P(L.floorEdge - 0.055 * M, i * Math.PI / 2); ctx.fillText(c, x, y); });
-    }
-
-    // Fixed 12 sectors and names.
-    if (state.ov.wedges) {
-      ctx.strokeStyle = 'rgba(80,58,35,0.42)'; ctx.lineWidth = 1; ctx.beginPath();
-      for (let k = 0; k < 12; k++) spoke(0, M, rot + (15 + 30 * k) * D2R);
-      ctx.stroke();
-    }
-    ctx.font = `600 ${fontPx}px system-ui, sans-serif`; ctx.fillStyle = '#3b2a1a';
-    for (let k = 0; k < 12; k++) {
-      const [x, y] = P(M + (band * 0.55) / sc, rot + 30 * k * D2R);
-      ctx.fillText(animal(6 + k), x, y);
-    }
-    ctx.font = `${fontPx}px system-ui, sans-serif`;
-
-    const poly = (pts, close) => { ctx.beginPath(); pts.forEach((n, i) => { const [x, y] = PN(n); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); if (close) ctx.closePath(); };
-    const lines = (arr, color, w) => { ctx.strokeStyle = color; ctx.lineWidth = w; for (const l of arr) { poly(l); ctx.stroke(); } };
-    const links = (arr, color) => {
-      if (!arr || !arr.links) return;
-      ctx.save(); ctx.setLineDash([2, 4]); ctx.strokeStyle = color; ctx.lineWidth = 1.4;
-      for (const [a, b] of arr.links) { const [x0, y0] = PN(a), [x1, y1] = PN(b); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
-      ctx.restore();
-    };
-    if (ov.sundial) {
-      ctx.strokeStyle = 'rgba(176,42,107,0.8)'; ctx.lineWidth = 1.3;
-      for (const l of ov.sundial) for (const r of l.lines) { poly(r); ctx.stroke(); }
-      ctx.fillStyle = '#8a1f52';
-      for (const l of ov.sundial) { const [x, y] = P(l.end.rho * 0.93, l.end.az); ctx.fillText(l.label, x, y); }
-      if (ov.foot) { const [x, y] = PN(ov.foot); ctx.beginPath(); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fill(); }
-    }
-    if (ov.today) { lines(ov.today, '#1f6fb2', 1.8); links(ov.today, '#1f6fb2'); }
-    const drawSectors = (sec, lineColor, nameColor, ringR) => {
-      for (const m of sec.marks) {
-        ctx.beginPath(); spoke(0, M, m.az);
-        ctx.strokeStyle = (m.kind === 'rise' || m.kind === 'set') ? '#d97a00' : lineColor; ctx.lineWidth = 2; ctx.stroke();
-      }
-      ctx.font = `600 ${fontPx}px system-ui, sans-serif`; ctx.fillStyle = nameColor;
-      for (const n of sec.names) {
-        if (n.span * sc * ringR < fontPx * 2.2) continue;
-        const [x, y] = P(ringR, n.az); ctx.fillText(animal(n.idx), x, y);
-      }
-      ctx.font = `${fontPx}px system-ui, sans-serif`;
-    };
-    if (ov.sectors) drawSectors(ov.sectors, '#1d5f9c', '#123f6b', (L.floorEdge + L.wallHead) / 2);
-    if (ov.temporal) drawSectors(ov.temporal, '#2c8a4f', '#1c5a33', L.floorEdge * 0.8);
-
-    // Light patch.
-    let lightOn = null;
-    if (st.alt > 0) {
-      const polys = E.patch(st.s, g, state.urkh, state.doorAz, state.view);
-      if (polys) {
-        polys.sort((a, b) => (a.surf === 'roof') - (b.surf === 'roof'));
-        for (const q of polys) {
-          poly(q.pts, true);
-          if (q.surf === 'roof' && !toonoView) {
-            ctx.fillStyle = 'rgba(255,150,30,0.55)'; ctx.fill();
-            ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(160,70,0,0.75)'; ctx.lineWidth = 1;
-            ctx.beginPath(); for (let k = -S; k < S; k += 6) { ctx.moveTo(k, 0); ctx.lineTo(k + S, S); } ctx.stroke(); ctx.restore();
-            poly(q.pts, true); ctx.strokeStyle = '#b35a00'; ctx.lineWidth = 1.3; ctx.stroke();
-          } else {
-            ctx.fillStyle = 'rgba(255,201,58,0.92)'; ctx.fill();
-            ctx.strokeStyle = '#d97a00'; ctx.lineWidth = 1.5; ctx.stroke();
-          }
-        }
-        const on = new Set(polys.flatMap(q => q.surfs || [q.surf]));
-        lightOn = ['roof', 'wall', 'floor'].filter(s => on.has(s));
-      }
-    } else disk(M, 'rgba(30,40,70,0.28)');
-
-    renderInfo(st, lightOn);
+    const { sun, surfaces } = drawScene();
+    drawSky(sun);
+    renderInfo(sun, surfaces);
   }
 
   function renderInfo(st, lightOn) {
@@ -451,7 +375,7 @@
   }
 
   function renderLegend() {
-    const items = state.view !== 'plan' ? [['patch', '', 'lgPatch']] : [['patch', '', 'lgPatchPlan'], ['roofpatch', '', 'lgRoofPatch']];
+    const items = [['patch', '', 'lgPatch']];
     if (state.ov.sectors) items.push(['line', 'border-color:#1d5f9c', 'lgSectors'], ['line', 'border-color:#d97a00', 'lgRiseSet']);
     if (state.ov.path) items.push(['line', 'border-color:#1f6fb2', 'lgToday']);
     if (state.ov.temporal) items.push(['line', 'border-color:#2c8a4f', 'lgTemporal']);
@@ -474,6 +398,7 @@
     state.playing = on; if (on) state.live = false;
     updatePlayButton(); lastFrame = null;
     if (on) requestAnimationFrame(tick);
+    else render();
   }
   let lastFrame = null;
   function tick(now) {
@@ -498,6 +423,10 @@
     $('play').addEventListener('click', () => setPlaying(!state.playing));
     $('now').addEventListener('click', () => { setPlaying(false); setTime(Date.now(), true); });
     $('speed').addEventListener('change', e => { state.speed = parseFloat(e.target.value); lastFrame = null; });
+    for (const slider of [$('timeSlider'), $('dateSlider')]) {
+      slider.addEventListener('pointerdown', e => { slider.setPointerCapture(e.pointerId); state.scrubbing = true; });
+      slider.addEventListener('lostpointercapture', () => { state.scrubbing = false; render(); });
+    }
     $('timeSlider').addEventListener('input', e => {
       const p = localParts(), m = +e.target.value;
       setTime(E.zonedToUtc(state.tz, p.y, p.mo, p.d, Math.floor(m / 60), m % 60));

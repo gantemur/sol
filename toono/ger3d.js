@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
-// Orthographic cutaway. World axes match engine.js: east, north, up (metres).
+// Three cameras on one cutaway. World axes match engine.js: east, north, up (metres).
 window.Ger3D = function (canvas, controls, enabled, redraw) {
   'use strict';
   const ctx = canvas.getContext('2d');
+  const layer = document.createElement('canvas');
   const { sin, cos, PI } = Math, rad = PI / 180, tau = PI * 2;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const initial = { yaw: 26 * rad, pitch: 40 * rad, zoom: 1 };
@@ -66,20 +67,29 @@ window.Ger3D = function (canvas, controls, enabled, redraw) {
     }
   });
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    canvas.addEventListener(event, e => pointers.delete(e.pointerId));
+    canvas.addEventListener(event, e => {
+      if (pointers.delete(e.pointerId) && !pointers.size) move(0, 0);
+    });
   }
 
   function draw({ width, height, state, sun, patches, overlays, tr, animal }) {
-    const { yaw, pitch, zoom } = camera;
+    const fish = state.view === 'toono', plan = state.view === 'plan', orbit = !fish && !plan;
     const { R, wallH: W, toonoH: H, toonoR: T, uni } = state.ger;
-    const door = state.doorAz * rad, back = yaw - PI / 2, front = yaw + PI / 2;
+    const { yaw, pitch, zoom } = orbit ? camera : { yaw: 0, pitch: PI / 2, zoom: 1 };
+    const door = state.doorAz * rad, back = yaw - PI / 2, front = orbit ? yaw + PI / 2 : back + tau;
     const up = cos(pitch), depth = sin(pitch);
-    const top = Math.max(W * up + R * depth, H * up + T * depth);
+    const top = Math.max(W * up + R * depth, (H + .29 * T) * up + T * depth);
     const bottom = R * depth;
-    const sc = zoom * Math.min(width * .435 / R, height * .83 / (top + bottom));
-    const cx = width / 2, cy = height / 2 + sc * (top - bottom) / 2;
-    const unit = sc * R / 240;
-    const point = (r, a, z = 0) => [cx + sc * r * sin(a - yaw), cy - sc * (r * cos(a - yaw) * depth + z * up)];
+    const distance = Math.max(H * 1.7, R * .8);
+    const radius = fish ? PI / 2 : R * distance / (distance + H - W);
+    const sc = orbit ? zoom * Math.min(width * .435 / R, height * .83 / (top + bottom))
+      : Math.min(width, height) * .462 / radius;
+    const cx = width / 2, cy = height / 2 + (orbit ? sc * (top - bottom) / 2 : 0);
+    const unit = (orbit ? sc * R : sc * radius) / 240;
+    function point(r, a, z = 0) {
+      const projected = fish ? Math.atan2(r, H - z) : plan ? r * distance / (distance + H - z) : r;
+      return [cx + sc * projected * sin(a - yaw), cy - sc * (projected * cos(a - yaw) * depth + z * up)];
+    }
     // Invert the plan layout, keeping the two sides of the eave at the same 3D point.
     function project({ rho, az, surf }) {
       if (surf === 'wall') return point(R, az, rho - R);
@@ -118,12 +128,15 @@ window.Ger3D = function (canvas, controls, enabled, redraw) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = ctx.lineCap = 'round';
 
     // Timber platform, with a contact shadow and an inlaid border.
-    const shade = ctx.createRadialGradient(0, 0, .7, 0, 0, 1.16);
-    shade.addColorStop(0, '#60361566'); shade.addColorStop(1, '#60361500');
-    ctx.save(); ctx.translate(cx, cy + 12 * unit); ctx.scale(sc * R, sc * R * depth);
-    ctx.fillStyle = shade; ctx.fillRect(-1.2, -1.2, 2.4, 2.4); ctx.restore();
-    const timber = grad([cx - sc * R, 0], [cx + sc * R, 0], '#763b22', '#bc7241', '#904421', '#5e2f1b');
-    curve([...arc(R, 0, front, front + PI), ...arc(R, -.045 * R, front + PI, front)], '#693415', unit, timber);
+    if (fish) curve(arc(T, H), '#923816', 6 * unit, '#e9cc9e');
+    if (orbit) {
+      const shade = ctx.createRadialGradient(0, 0, .7, 0, 0, 1.16);
+      shade.addColorStop(0, '#60361566'); shade.addColorStop(1, '#60361500');
+      ctx.save(); ctx.translate(cx, cy + 12 * unit); ctx.scale(sc * R, sc * R * depth);
+      ctx.fillStyle = shade; ctx.fillRect(-1.2, -1.2, 2.4, 2.4); ctx.restore();
+      const timber = grad([cx - sc * R, 0], [cx + sc * R, 0], '#763b22', '#bc7241', '#904421', '#5e2f1b');
+      curve([...arc(R, 0, front, front + PI), ...arc(R, -.045 * R, front + PI, front)], '#693415', unit, timber);
+    }
     curve(arc(R, 0), '#844525', 2 * unit, grad(point(R, yaw), point(R, yaw + PI), '#bc8050', '#eec48a', '#f7d9a6'));
     for (let i = -10; i <= 10; i++) {
       const a = Math.asin(i / 11);
@@ -135,19 +148,20 @@ window.Ger3D = function (canvas, controls, enabled, redraw) {
     curve(arc(.91 * R, 0, door, door + tau), '#a34422', 4 * unit);
     ctx.setLineDash([]);
 
-    // Remove the camera-facing half of the felt and lattice to expose the interior.
+    // In orbit, remove the near half of the felt and lattice.
     const wall = [...arc(R, 0, back, front), ...arc(R, W, front, back)];
-    curve(wall, '#956841', unit, grad(point(R, back), point(R, front), '#bea181', '#f6e4c4', '#e6ca9f', '#b8966e'));
+    curve(wall, orbit ? '#956841' : null, unit, grad(point(R, back), point(R, yaw + PI / 2), '#bea181', '#f6e4c4', '#e6ca9f', '#b8966e'));
     ctx.save(); ctx.clip();
     const spacing = tau / Math.round(clamp(uni * .7, 32, 96));
     const lean = Math.min(W / R * .75, 1.2);
     const start = door + Math.floor((back - door - lean) / spacing) * spacing;
     for (const sign of [1, -1]) {
       ctx.beginPath();
-      for (let a = start; a < front + lean; a += spacing) {
+      const stop = orbit ? front + lean : start + tau - spacing / 2;
+      for (let a = start; a < stop; a += spacing) {
         for (let i = 0; i <= 10; i++) {
           const angle = a + sign * lean * i / 10;
-          const p = point(R, clamp(angle, back, front), W * i / 10);
+          const p = point(R, orbit ? clamp(angle, back, front) : angle, W * i / 10);
           if (i) ctx.lineTo(...p); else ctx.moveTo(...p);
         }
       }
@@ -160,7 +174,7 @@ window.Ger3D = function (canvas, controls, enabled, redraw) {
     }
     // Retain a faint reference surface for light that falls on the near wall.
     const nearWall = patches.some(p => p.surf === 'wall' && p.pts.some(n => cos(n.az - yaw) < 0));
-    if (nearWall) {
+    if (orbit && nearWall) {
       curve([...arc(R, 0, front, front + PI), ...arc(R, W, front + PI, front)], '#7b402440', unit, '#eed2aa44');
       curve(arc(R, W, front, front + PI), '#7b402477', 2 * unit);
       for (let i = 0; i < 32; i++) {
@@ -178,7 +192,7 @@ window.Ger3D = function (canvas, controls, enabled, redraw) {
       const a = door - spread, b = door + spread;
       curve([point(R, a, lo), point(R, b, lo), point(R, b, hi), point(R, a, hi)], edge, 2 * unit, color);
     };
-    const doorVisibility = clamp(cos(door - yaw) * 4, 0, 1);
+    const doorVisibility = !orbit ? 1 : clamp(cos(door - yaw) * 4, 0, 1);
     if (doorVisibility > 0) {
       ctx.globalAlpha = doorVisibility;
       panel(half, 0, doorHeight, '#943417', '#5a2b15');
@@ -195,53 +209,48 @@ window.Ger3D = function (canvas, controls, enabled, redraw) {
         const a = door + (i + .5) * tau / uni;
         const visibility = clamp(cos(a - yaw) * 3 + .6, 0, 1);
         const outer = point(R, a, W), inner = point(T, a, H);
-        ctx.globalAlpha = (visibility + (1 - visibility) * (nearRoof ? .23 : .045)) * (1 - .72 * depth ** 4);
+        ctx.globalAlpha = fish ? 1 : plan ? .2 : (visibility + (1 - visibility) * (nearRoof ? .23 : .045)) * (1 - .72 * depth ** 4);
         curve([outer, inner], '#85411e', 4.1 * unit);
         curve([outer, inner], grad(outer, inner, '#ce6427', '#eea951', '#b83e13'), 2.6 * unit);
       }
       ctx.globalAlpha = 1;
     }
 
-    // Two painted supports and the thick wooden crown ring.
-    const lip = T * .14;
-    for (const sign of [-1, 1]) {
-      const a = door + sign * PI / 2;
-      const pole = z => point(T, a, z);
-      curve([pole(0), pole(H)], '#733019', 10 * unit);
-      curve([pole(0), pole(H)], '#c84c1c', 7 * unit);
-      ctx.lineCap = 'butt';
-      for (const f of [.05, .09, .85, .89]) curve([pole(H * f), pole(H * (f + .018))], '#ffb948', 8 * unit);
-      ctx.lineCap = 'round';
+    if (!fish) {
+      const lip = T * .1;
+      curve(arc(T, H - lip), '#853111', 8 * unit);
+      curve(arc(T, H - lip / 2), '#c54419', 9 * unit);
+      curve(arc(T, H), '#f39b3a', 8 * unit);
+      curve(arc(T, H), '#9e3810', 3 * unit);
     }
-    curve(arc(T, H - lip), '#7b2c13', 8 * unit);
-    curve(arc(T, H - lip / 2), '#bc4218', 9 * unit);
-    curve(arc(T, H), '#f39b3a', 8 * unit);
-    curve(arc(T, H), '#9e3810', 3 * unit);
-    if (state.urkh === 'half') {
-      curve(arc(T, H, door + PI / 2, door + 1.5 * PI), '#74543c', unit, '#eee4ce');
+    // Restrict pixel work to projected bounds. The shaft lies between the
+    // aperture and the outline of its footprint. The other two cameras
+    // only show the footprint, so they need no bounds for the air.
+    const bounds = [];
+    function include(points) {
+      if (!points.length) return;
+      const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+      bounds.push([Math.min(...xs) - 3, Math.min(...ys) - 3, Math.max(...xs) + 3, Math.max(...ys) + 3]);
     }
-
-    // The rays are parallel. Join corresponding points on the rim and the
-    // receiving surfaces with translucent strips, then draw the exact patch.
+    if (!fish) include([...arc(T, H), ...arc(T, H + .29 * T)]);
+    const shape = window.GerLight(state.ger, state.urkh === 'half');
+    const radiusPost = shape.postRadius, delta = Math.asin(radiusPost / T);
+    for (const side of [-1, 1]) {
+      const a = door + side * PI / 2, points = [];
+      for (const z of [0, H]) {
+        for (const r of [T - radiusPost, T + radiusPost]) points.push(...arc(r, z, a - delta, a + delta, 8));
+      }
+      include(points);
+    }
     if (patches.length) {
-      const E = window.ToonoEngine;
-      const direction = sun.s.map(v => -v);
-      const rays = E.apertureBoundary(state.ger, state.urkh, state.doorAz, 80).map(([x, y]) => {
-        const hit = E.trace([x, y, H], direction, state.ger);
-        return hit && [point(Math.hypot(x, y), Math.atan2(x, y), H), project(E.toNet(hit, state.ger))];
-      });
-      for (let i = 0; i < rays.length; i++) {
-        const next = rays[(i + 1) % rays.length];
-        if (!rays[i] || !next) continue;
-        const [a, b] = rays[i], [c, d] = next;
-        curve([a, b, d, c], null, 0, '#fff49c44');
-      }
-      for (const patch of patches) {
-        ctx.shadowBlur = 12 * unit; ctx.shadowColor = '#ffbe09';
-        curve(patch.pts.map(project), '#de7900', 1.6, '#ffdb31e8');
-        ctx.shadowBlur = 0;
-      }
-    } else if (sun.alt <= 0) {
+      const outline = patches.flatMap(p => p.pts.map(project));
+      if (orbit) outline.push(...arc(T, H));
+      include(outline);
+    }
+    paintLight(ctx, layer, {
+      width, height, sc, cx, cy, up, depth, yaw, distance, fish, plan, bounds, shape, moving: pointers.size > 0
+    }, state, sun);
+    if (sun.alt <= 0) {
       ctx.globalCompositeOperation = 'source-atop';
       ctx.fillStyle = '#20325e66'; ctx.fillRect(0, 0, width, height);
       ctx.globalCompositeOperation = 'source-over';
@@ -251,7 +260,7 @@ window.Ger3D = function (canvas, controls, enabled, redraw) {
       const label = (p, key) => text(p, tr(key), '#6c3218');
       label(point(R, yaw - .95, W * .5), 'lblWall');
       label(point((R + T) / 2, yaw + 1, (H + W) / 2), 'lblRoof');
-      label(point(0, 0, H), 'lblToono');
+      label(fish ? point(T, yaw, H) : point(0, 0, H), 'lblToono');
       label(point(.65 * R, door + PI), 'lblKhoimor');
       label(point(R, door), 'lblDoor');
     }
@@ -289,14 +298,31 @@ window.Ger3D = function (canvas, controls, enabled, redraw) {
     if (overlays.today) {
       for (const line of overlays.today) curve(line.map(project), '#1f6fb2', 2);
     }
-    // A north pointer stays in the corner while the ger turns.
+    // Horizontal direction of incoming sunlight, in the camera's frame.
     labels.length = 0;
-    ctx.translate(35, 36);
+    const size = width < 440 ? 24 : 32;
+    ctx.translate(size + 8, size + 8);
     ctx.rotate(-yaw);
-    curve([[0, -16], [6, 6], [0, 3], [-6, 6]], null, 0, '#a4471b');
-    curve([[0, 16], [6, 6], [0, 3], [-6, 6]], null, 0, '#c7ad89');
-    ctx.translate(0, -25); ctx.rotate(yaw);
-    text([0, 0], tr('compass')[0], '#703b1e', 12);
+    ctx.beginPath(); ctx.arc(0, 0, size, 0, tau);
+    ctx.fillStyle = '#fffaf0ed'; ctx.fill();
+    ctx.strokeStyle = '#c9a779'; ctx.lineWidth = 1; ctx.stroke();
+    for (let i = 0; i < 4; i++) {
+      const a = i * PI / 2;
+      ctx.save();
+      ctx.translate((size - 7) * sin(a), -(size - 7) * cos(a));
+      ctx.rotate(yaw);
+      labels.length = 0;
+      text([0, 0], tr('compass')[i], i ? '#754e2c' : '#982c11', 10);
+      ctx.restore();
+    }
+    if (sun.alt > 0) {
+      ctx.rotate(sun.az * rad);
+      const d = size - 17;
+      curve([[0, -d], [0, d]], '#a84312', 1.8);
+      curve([[-4, d - 5], [0, d], [4, d - 5]], '#a84312', 1.8);
+      ctx.beginPath(); ctx.arc(0, -d, 4, 0, tau);
+      ctx.fillStyle = '#ffca2e'; ctx.fill(); ctx.strokeStyle = '#ce7107'; ctx.stroke();
+    }
     ctx.restore();
   }
   return { draw };
