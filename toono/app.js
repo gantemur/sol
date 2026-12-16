@@ -83,7 +83,7 @@
       lgTemporal: 'Нар мандахаас эхэлсэн хил',
       lblWall: 'хана', lblRoof: 'унь', lblToono: 'тооно', lblKhoimor: 'хоймор', lblDoor: 'хаалга',
       compass: ['Х', 'З', 'У', 'Б'],
-      helpTitle: 'Тайлбар', madeBy: 'Бүтээсэн:', khas: 'Хасчулуу', engineBy: 'Тооцооллын хөдөлгүүр:',
+      helpTitle: 'Тайлбар', madeBy: 'Бүтээсэн:', khas: 'Хасчулуу', engineBy: 'Тооцооллын хөдөлгүүр:', gantumur: 'Гантөмөр',
       help: [
         '<p>Тооноор орсон нарны гэрэл унь, хана, шалан дээр гэрэлт толбо болж тусаад, өдрийн турш гэр дотуур аажмаар шилждэг. Гэрэл үүрээр тоононы хүрээнд гарч, униар ханын толгой руу, ханаар доош бууж, үд дунд хойморт хүрнэ. Гэрэл тоононд тусах үеийг бар, туулай, унины толгойноос ханын толгой хүртэл явах үеийг луу, могой, хойморт хүрэх үеийг морь гэдэг яриа бий. Тооно өөрөө цэг биш, өргөн дугуй тул өглөө эрт болон орой нар нам үед гэрэл унин дээр гардаг.</p>',
         '<p>(1) <i>:40 хуваарь</i>: Хулгана 23:40–01:40, Морь 11:40–13:40 гэх мэт хуваарь, сонгосон цагийн бүсийн цагаар. (2) <i>Жинхэнэ нарны</i>: жинхэнэ үд морин цагийн яг дунд байхаар. (3) <i>Гэрийн зүг</i>: гэрийн тойргийг 12 тэнцүү хэсэгт хувааж, гэрэл аль хэсэгт буусныг уншина (жишээ нь гэрэл баруун талд байвал туулай). Эдгээр нь улирлаар урт нь өөрчлөгддөг тэгш бус цаг. (4) <i>Нар мандахаас</i>: нар мандахад туулай цаг эхэлдэг гэсэн таамаглалаар өдөр, шөнийг тус бүрд нь 6 тэнцүү хуваана.</p>',
@@ -123,7 +123,7 @@
       lgTemporal: 'Sunrise-based boundaries',
       lblWall: 'wall', lblRoof: 'uni', lblToono: 'toono', lblKhoimor: 'khoimor', lblDoor: 'door',
       compass: ['N', 'E', 'S', 'W'],
-      helpTitle: 'Explanation', madeBy: 'Made by', khas: 'Khaschuluu', engineBy: 'Engine by',
+      helpTitle: 'Explanation', madeBy: 'Made by', khas: 'Khaschuluu', engineBy: 'Engine by', gantumur: 'Gantumur',
       help: [
         '<p>Sunlight entering through the toono makes a bright patch on the roof poles (uni), the wall and the floor, and moves slowly around the inside of the ger during the day. At dawn the light appears at the toono rim, slides down the uni to the wall head, down the wall, and reaches the khoimor at noon. A traditional saying calls the time when the light is on the toono Tiger and Rabbit, from the uni heads to the wall head Dragon and Snake, and on the khoimor Horse. The toono is not a point but a wide disk, so in the early morning and evening, when the Sun is low, the light falls on the uni.</p>',
         '<p>(1) <i>:40 convention</i>: Mouse 23:40–01:40, Horse 11:40–13:40 and so on, on the chosen zone\'s clock. (2) <i>True solar</i>: true noon exactly in the middle of Horse. (3) <i>Ger direction</i>: the ger divided into twelve equal sectors, read by where the light falls (for example, light on the west side is Rabbit). These are unequal hours whose length changes with the season. (4) <i>From sunrise</i>: daylight and night each divided into six equal parts, on the hypothesis that Rabbit begins at sunrise.</p>',
@@ -417,6 +417,11 @@
     $('toonoD').value = +(2 * g.toonoR).toFixed(2); $('uniCount').value = g.uni;
   }
 
+  function endScrub() {
+    if (!state.scrubbing) return;
+    state.scrubbing = false; render();
+  }
+
   function bind() {
     document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
     document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
@@ -424,9 +429,12 @@
     $('now').addEventListener('click', () => { setPlaying(false); setTime(Date.now(), true); });
     $('speed').addEventListener('change', e => { state.speed = parseFloat(e.target.value); lastFrame = null; });
     for (const slider of [$('timeSlider'), $('dateSlider')]) {
-      slider.addEventListener('pointerdown', e => { slider.setPointerCapture(e.pointerId); state.scrubbing = true; });
-      slider.addEventListener('lostpointercapture', () => { state.scrubbing = false; render(); });
+      // No pointer capture here: capturing on a range input breaks native
+      // mouse dragging in some desktop browsers and can leave it stuck.
+      slider.addEventListener('pointerdown', () => { state.scrubbing = true; });
+      slider.addEventListener('change', endScrub);
     }
+    for (const type of ['pointerup', 'pointercancel', 'blur']) addEventListener(type, endScrub);
     $('timeSlider').addEventListener('input', e => {
       const p = localParts(), m = +e.target.value;
       setTime(E.zonedToUtc(state.tz, p.y, p.mo, p.d, Math.floor(m / 60), m % 60));

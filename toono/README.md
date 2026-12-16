@@ -1,6 +1,6 @@
 # Ger sun clock · Гэрийн наран цаг
 
-Status: alpha (v0.8.0).
+Status: alpha (v0.8.1).
 
 Sunlight entering a Mongolian ger through the toono (the open crown ring of the
 roof) makes a bright patch that travels across the roof poles, wall and floor
@@ -13,7 +13,7 @@ Two versions share one light engine (`engine.js`) and stylesheet:
 - **3D** (`index.html`, the default): an interactive 3D ger with shadows of
   the crown, roof flap and posts. Made by Khaschuluu.
 - **2D** (`2d/`): the original flat drawings, a plan with the wall unfolded
-  around the floor and an azimuthal view from the toono. Made by Ts. Gantumur.
+  around the floor and an azimuthal view from the toono. Made by Gantumur.
 
 A 2D | 3D switch in the header moves between them, and the language choice is
 kept. Plain HTML, CSS and JavaScript with no build step and no libraries; the
@@ -142,7 +142,7 @@ node scripts/test-homepage.cjs
 
 ## Credits and license
 
-- Light engine, 2D version and research notes: Ts. Gantumur.
+- Light engine, 2D version and research notes: Gantumur.
 - 3D version (`ger3d.js`, `light.js` and the 3D parts of `app.js`, `index.html`,
   `style.css` and the tests): [Khaschuluu](https://github.com/khaschuluu),
   contributed in pull request #113.
