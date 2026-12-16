@@ -16,8 +16,12 @@ Sun's direction comes from the NOAA/Meeus low-precision formulae (about
 for the patch.
 
 The default 5-khana dimensions are R = 2.7 m, h_w = 1.5 m, H = 2.45 m and
-r_t = 0.65 m. They are rough estimates, not measurements (see
+r_t = 0.65 m. They are rough estimates, not measurements, and are under
+review: published sources give a wider 5-khana ger (see
 [ger-geometry.md](ger-geometry.md)).
+
+The 3D version uses the same engine and dimensions, and adds the arched
+crown frame, the roof flap and the posts, whose shadows it traces.
 
 ## Shape of the patch
 
@@ -35,12 +39,14 @@ r_t = 0.65 m. They are rough estimates, not measurements (see
   (tan = (H − h_w)/R), and on the uni below about 19°. In winter in
   Ulaanbaatar the noon Sun is about 19° high, so the light never reaches the
   floor around the solstice.
-- **The toono is a disk, not a point.** The patch has the width of the
-  opening, so at a given moment it can lie on two surfaces at once, for
-  example on the uni and the wall. At sunrise and sunset the light enters at
-  a grazing angle and lands on the uni just below the rim on the side away
-  from the Sun. This matches the saying that the light is first on the
-  toono.
+- **The toono is a disk, not a point.** If the opening were a point at the
+  tip of the conical roof, every ray through it would either pass outside
+  the roof or travel down inside it without touching it, so the uni could
+  never be lit. Because the opening is a wide disk, low sunlight entering
+  near one side of it lands on the uni on the far side, just below the rim.
+  This matches the saying that the light is first on the toono. The patch
+  also has the width of the opening, so at a given moment it can lie on two
+  surfaces at once, for example on the uni and the wall.
 - **Direction.** Seen from above, the patch lies opposite the Sun's
   azimuth. Its movement around the ger therefore follows the Sun's
   azimuth, which is fast around noon in summer and slow in the morning and
