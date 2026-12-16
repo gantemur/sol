@@ -111,9 +111,9 @@ default: part names, the 12 fixed 30° sectors and the following.
 
 ## Research notes
 
-[notes/](notes/README.md) records what was learned while building the tool: the
-:40 convention and longitude, the geometry of the light patch and the sundial
-lines, and ger proportions with a proposed "small four" preset.
+[notes/](notes/README.md) gathers the background, references and open
+questions: the double hours and the :40 convention, neighbouring traditions,
+the geometry of the light patch and the sundial lines, and ger dimensions.
 
 ## References
 
