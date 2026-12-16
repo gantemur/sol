@@ -27,6 +27,8 @@ English with the selector or `?lang=en`.
 
 ## Drawing
 
+![The crown casts a patterned shadow on the floor behind the right post in the 3D view, Ulaanbaatar, June 21 at 13:55](notes/ger-3d.png)
+
 The sky strip maps azimuth from north through east, south and west back to
 north. The dashed curve shows the Sun's daily arc above the horizon. On the
 compass, the arrow points from the Sun toward the light patch and follows
