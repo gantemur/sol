@@ -12,6 +12,36 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
 const g = E.PRESETS[5];
 const UB = { lat: 47.92, lon: 106.92, tz: 'Asia/Ulaanbaatar' };
 
+// --- Crown, solar occlusion and camera depth ----------------------------
+{
+  const model = require('./light.js');
+  const full = model(g, false), half = model(g, true);
+  const { toonoR: T, toonoH: H } = g;
+  check('vertical light preserves cross, inner ring, braces and gaps',
+    !full.lit(.5 * T, 0, H, 0, 0) && !full.lit(.28 * T, .21 * T, H, 0, 0) &&
+    !full.lit(.5 * T, .5 * T, H, 0, 0) && full.lit(.55 * T, .23 * T, H, 0, 0));
+  check('urkh covers only the side opposite the door',
+    !half.lit(.55 * T, -.23 * T, H, 0, 0) && half.lit(.55 * T, .23 * T, H, 0, 0));
+  // The ray crosses the centre at the top of the arch, not in the rim plane.
+  check('raised cross casts a displaced shadow', !full.lit(-.29 * T - H, -.145 * T - H / 2, H, 1, .5));
+  // Two floor points with rays through the same open gap, only one behind a post.
+  const u = .55 * T, v = .23 * T;
+  check('post interrupts sunlight after the aperture',
+    !full.lit(2 * T - u, -v, H, 2 * (u - T) / H, 2 * v / H) &&
+    full.lit(2 * T - u, v, H, 2 * (u - T) / H, 0));
+  const hit = {};
+  check('camera sees nearer column before floor', full.segment(0, 0, 1, 0, hit) &&
+    hit.column === T && near(hit.end, T - full.postRadius, 1e-9));
+  check('turning away reveals floor', full.segment(0, 0, 0, .3, hit) &&
+    !hit.column && near(hit.end, H, 1e-9));
+  let consistent = true;
+  for (const slope of [.01, .5, 1.2, 2, 3, 18, 1000]) {
+    const ray = E.trace([0, 0, H], [0, slope, -1], g);
+    consistent &&= full.segment(0, 0, 0, slope, hit) && near(hit.end, ray.t, 1e-8);
+  }
+  check('fisheye rays agree with engine across floor, wall and roof', consistent);
+}
+
 // --- Solar position against standard references -------------------------
 {
   const s = E.solar(Date.UTC(2026, 10, 3, 4));            // EoT maximum early November
