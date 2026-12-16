@@ -49,7 +49,7 @@ r_t = 0.65 m. They are rough estimates, not measurements (see
 ## The two views
 
 - **From above** («Дээрээс», `layout('plan')`). Floor and uni are drawn in
-  their true plan, the uni lying over the floor (hatched when lit). The wall
+  their true plan, the uni lying over the floor (lit parts in orange). The wall
   is unfolded outwards as a ring, with radius R + z for height z. Shapes are
   true on the floor, but the drawing jumps at the eave: a point at the wall
   head appears both at radius R (eave, seen from above) and at R + h_w (top

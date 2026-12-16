@@ -1,6 +1,6 @@
 # Ger sun clock · Гэрийн наран цаг
 
-Status: alpha (v0.6.2), published for live testing.
+Status: alpha (v0.8.0).
 
 Sunlight entering a Mongolian ger through the toono (the open crown ring of the
 roof) makes a bright patch that travels across the roof poles, wall and floor
@@ -8,8 +8,16 @@ during the day. Herders traditionally read the time from it. This tool computes
 the patch for any place and time and compares several ways of dividing the day
 into the twelve animal hours.
 
-Entry point: `index.html`. Plain HTML, CSS and JavaScript with no build step and
-no libraries; the folder works when copied on its own. Mongolian by default,
+Two versions share one light engine (`engine.js`) and stylesheet:
+
+- **3D** (`index.html`, the default): an interactive 3D ger with shadows of
+  the crown, roof flap and posts. Made by Khaschuluu.
+- **2D** (`2d/`): the original flat drawings, a plan with the wall unfolded
+  around the floor and an azimuthal view from the toono. Made by Ts. Gantumur.
+
+A 2D | 3D switch in the header moves between them, and the language choice is
+kept. Plain HTML, CSS and JavaScript with no build step and no libraries; the
+folder works when copied on its own. Mongolian by default,
 English with the selector or `?lang=en`.
 
 ## Use
@@ -27,39 +35,45 @@ English with the selector or `?lang=en`.
 
 ## Drawing
 
-Two views, switched under the drawing:
+![The crown casts a patterned shadow on the floor behind the right post in the 3D view, Ulaanbaatar, June 21 at 13:55](notes/ger-3d.png)
 
-- **From above** (default, `?view=plan`): the floor and the roof (treated as
-  transparent) in plan, the toono as the small central circle and the uni as
-  spokes; the wall is unfolded around the floor (foot inside, head outside).
-  Shapes and sizes are true; light on the uni is hatched. The light breaks
-  between the uni and the wall, because the eave is drawn twice.
-- **From the toono** (`?view=toono`): the interior as seen from the centre of
-  the toono looking down (azimuthal equidistant about the nadir). Floor in the
-  middle, then wall, uni, and the toono rim as the outer circle. The light moves
-  without breaks (rim, uni, wall head, wall, floor: the folk sequence) and its
-  centre sits at 90° minus the solar altitude; the area near the rim is
-  enlarged, so early light looks like a wide crescent.
+The sky strip maps azimuth from north through east, south and west back to
+north. The dashed curve shows the Sun's daily arc above the horizon. On the
+compass, the arrow points from the Sun toward the light patch and follows
+the camera as it turns.
+
+Three cameras share the same geometry, lighting and controls for time and place:
+
+- **3D** (default, `?view=3d`): drag horizontally to orbit or vertically to
+  tilt. Zoom with the wheel, pinch, or −/+ buttons. With the canvas focused,
+  use the arrow keys and −/+. Home or ↺ resets the camera. The near wall and
+  rafters fade to reveal the interior. The red threshold marks the door and
+  the compass points north. The camera moves independently of the clock and
+  door direction. Turn on the fixed sectors to see animal names.
+- **From above** (`?view=plan`): a perspective camera above the crown. The
+  floor meets the lower edge of the wall, and the wall head and rafters share
+  one continuous eave. The roof poles are translucent.
+- **From the toono** (`?view=toono`): a 180° equidistant fisheye looking
+  down from the centre of the rim. The floor, wall and rafters extend out
+  towards the rim. The arched frame is above the camera.
 
 Extra lines, under "Нэмэлт шугам": roof poles (uni, on by default), and, off by
 default: part names, the 12 fixed 30° sectors and the following.
 
 - **This day's :40 sectors:** from sunrise to sunset, a line from the centre in
   the direction of the light at each :40 time (sunrise and sunset in orange),
-  labelled in the wall ring.
+  labelled on the floor.
 - **This day's sunrise-based sectors:** daylight split into six equal parts,
   Rabbit beginning at sunrise (green, labelled on the floor). With the time
   fixed and the day slider moving, both kinds of sectors open and close with
   the seasons, for comparison with the fixed sectors.
-- **This day's path of the light centre**, run exactly to the eave and the
-  horizon; in the plan view, where the light passes from the uni to the wall the
-  same position is drawn twice, and a dotted line joins the two.
+- **This day's path of the light centre** traces the geometric ray through
+  the crown centre, ignoring obstructions for this reference line.
 - **Sundial lines** (true solar double-hour boundaries, Horse centred on noon):
   where each hour plane through the toono meets the ger. On the floor they are
-  straight lines from the polar-axis foot near the door (dot); they continue up
-  the wall to the wall head in the plan view, and over the wall and uni to the
-  toono in the toono view. Hours the Sun never reaches at that latitude are
-  left out.
+  straight lines from the polar-axis foot near the door (dot). They continue up
+  the wall and over the uni to the toono. Hours the Sun never reaches at that
+  latitude are left out.
 
 ## The four hour readouts
 
@@ -77,13 +91,17 @@ default: part names, the 12 fixed 30° sectors and the following.
 
 - Ger: flat floor, vertical cylindrical wall of radius R and height `wallH`,
   straight conical roof from the wall head to the toono rim at height `toonoH`.
-  The toono is an open horizontal disk without thickness; crossbars, columns,
-  stovepipe and furniture shadows are ignored; light through the door is not
-  shown. Preset dimensions are approximate.
-- Light: parallel rays from the Sun through the aperture. The patch outline is
-  found by tracing the aperture boundary; where neighbouring rays land on
-  different surfaces the transition is located by bisection and each surface's
-  piece is closed along the shared edge.
+  An idealized crown has two intersecting arches, an inner hoop and four
+  diagonal braces on a shallow paraboloid. The two posts are cylinders. The
+  crown proportions are illustrative. For the terminology see sections 3.6–3.9
+  of the [draft Mongolian ger timber standard](https://www.mongolchamber.mn/resource/mongolchamber/File/2021/01/22/ty04e2xqg7zvo4nd/Монгол%20гэрийн%20мод%20стандарт%20санал.pdf#page=4).
+- Light: `engine.js` traces the aperture outline to bound the area to draw.
+  `light.js` clips each camera ray to the ger and its nearest post, then
+  checks sunlight at the receiving surface against the frame, flap and posts.
+  The cutaway keeps light on the near wall and roof visible. Scattering in
+  air is approximated with samples along the visible segment. The stovepipe,
+  furnishings and light through the door are omitted.
+
 - Sun: NOAA/Meeus low-precision formulae (about 0.01° in declination, about a
   minute in time). Atmospheric refraction is ignored for the light patch.
 - Sundial lines: for a fixed hour angle the patch centre lies in the plane
@@ -122,6 +140,12 @@ node scripts/test-analytics.cjs
 node scripts/test-homepage.cjs
 ```
 
-## License
+## Credits and license
 
-MIT, see [LICENSE](LICENSE). Copyright 2026 Tsogtgerel Gantumur.
+- Light engine, 2D version and research notes: Ts. Gantumur.
+- 3D version (`ger3d.js`, `light.js` and the 3D parts of `app.js`, `index.html`,
+  `style.css` and the tests): [Khaschuluu](https://github.com/khaschuluu),
+  contributed in pull request #113.
+
+MIT, see [LICENSE](LICENSE). Copyright 2026 Tsogtgerel Gantumur and 2026
+Khaschuluu.

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SPDX-FileCopyrightText: 2026 Tsogtgerel Gantumur
+<!-- SPDX-FileCopyrightText: 2026 Tsogtgerel Gantumur, 2026 Khaschuluu
      SPDX-License-Identifier: MIT -->
 <html lang="mn">
 <head>
@@ -7,9 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Гэрийн наран цаг · Sol</title>
-  <link rel="stylesheet" href="style.css?v=0.6.2">
-  <script defer src="engine.js?v=0.6.2"></script>
-  <script defer src="app.js?v=0.6.2"></script>
+  <link rel="stylesheet" href="style.css?v=0.8.0">
+  <script defer src="engine.js?v=0.8.0"></script>
+  <script defer src="light.js?v=0.8.0"></script>
+  <script defer src="ger3d.js?v=0.8.0"></script>
+  <script defer src="app.js?v=0.8.0"></script>
   <!-- Aggregate, cookie-free visits; see /sol/docs/ANALYTICS.md. -->
   <script>
     if (location.hostname === "gantemur.github.io") {
@@ -26,9 +28,15 @@
 <main>
   <header>
     <a href="../">← Sol</a>
-    <div class="seg" role="group" aria-label="Хэл / Language">
-      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="header-right">
+      <div class="seg" role="group" aria-label="2D / 3D">
+        <a href="2d/">2D</a>
+        <a href="./" aria-current="page">3D</a>
+      </div>
+      <div class="seg" role="group" aria-label="Хэл / Language">
+        <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </header>
 
@@ -42,7 +50,21 @@
       </div>
 
       <div class="canvas-wrap">
-        <canvas id="ger" role="img" data-i-label="canvasLabel" aria-label="Гэрийн дотор тусах нарны гэрэл"></canvas>
+        <div class="view-bar">
+          <div class="seg" role="group" data-i-label="viewLabel" aria-label="Харах">
+            <button type="button" data-view="3d" aria-pressed="true">3D</button>
+            <button type="button" data-view="plan" aria-pressed="false" data-i="viewPlan">Дээрээс</button>
+            <button type="button" data-view="toono" aria-pressed="false" data-i="viewToono">Тоононоос</button>
+          </div>
+          <div class="camera" id="camera">
+            <button type="button" id="zoomOut" data-i-label="zoomOut">−</button>
+            <button type="button" id="zoomIn" data-i-label="zoomIn">+</button>
+            <button type="button" id="resetView" data-i-label="resetView">↺</button>
+          </div>
+        </div>
+        <canvas id="sky" role="img"></canvas>
+        <canvas id="ger" aria-describedby="viewNote" role="img" data-i-label="canvasLabel" aria-label="Гэрийн дотор тусах нарны гэрэл"></canvas>
+        <p id="viewNote" class="note"></p>
       </div>
 
       <div class="controls">
@@ -58,10 +80,7 @@
         </div>
         <datalist id="seasonMarks"><option value="79"></option><option value="172"></option><option value="266"></option><option value="355"></option></datalist>
         <div class="row wrap">
-          <div class="seg" role="group" data-i-label="viewLabel" aria-label="Харах">
-            <button type="button" data-view="plan" aria-pressed="true" data-i="viewPlan">Дээрээс</button>
-            <button type="button" data-view="toono" aria-pressed="false" data-i="viewToono">Тоононоос</button>
-          </div>
+          <div id="legend" class="legend"></div>
           <label class="inline"><span data-i="speed">Хурд</span>
             <select id="speed">
               <option value="-3600" data-i="spdM3600">−1 цаг/сек</option>
@@ -72,8 +91,6 @@
             </select>
           </label>
         </div>
-        <p id="viewNote" class="note"></p>
-        <div id="legend" class="legend"></div>
       </div>
     </section>
 
@@ -137,6 +154,7 @@
       <p id="error" role="alert"></p>
     </section>
   </div>
+  <p class="credit"><span data-i="madeBy">Бүтээсэн:</span> <a href="https://github.com/khaschuluu" data-i="khas">Хасчулуу</a> · <span data-i="engineBy">Тооцооллын хөдөлгүүр:</span> Ts. Gantumur</p>
 </main>
 </body>
 </html>
