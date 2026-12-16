@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Khaschuluu
 // SPDX-License-Identifier: MIT
 // Coordinates relative to the door. x spans the posts, y points to the door,
 // t is depth below the crown. All lengths in metres.

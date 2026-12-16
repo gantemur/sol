@@ -70,3 +70,10 @@ canvas.orbit:active{cursor:grabbing}
   .camera button{width:33px}
 }
 #sky{border-radius:8px 8px 0 0;margin-bottom:4px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.seg a{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;background:#fff;color:#5a3b1e;text-decoration:none}
+.seg a+a{border-left:1px solid #c9b597}
+.seg a[aria-current=page]{background:#8a4515;color:#fff;font-weight:600}
+.legend i.roofpatch{border:0;height:11px;width:16px;border-radius:3px;outline:1px solid #b35a00;background:rgba(255,150,30,.6)}
+.credit{margin:22px 0 0;text-align:center;font-size:.88rem;color:#6b5236}
+.credit a{color:inherit}

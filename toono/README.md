@@ -8,8 +8,16 @@ during the day. Herders traditionally read the time from it. This tool computes
 the patch for any place and time and compares several ways of dividing the day
 into the twelve animal hours.
 
-Entry point: `index.html`. Plain HTML, CSS and JavaScript with no build step and
-no libraries; the folder works when copied on its own. Mongolian by default,
+Two versions share one light engine (`engine.js`) and stylesheet:
+
+- **3D** (`index.html`, the default): an interactive 3D ger with shadows of
+  the crown, roof flap and posts. Made by Khaschuluu.
+- **2D** (`2d/`): the original flat drawings, a plan with the wall unfolded
+  around the floor and an azimuthal view from the toono. Made by Ts. Gantumur.
+
+A 2D | 3D switch in the header moves between them, and the language choice is
+kept. Plain HTML, CSS and JavaScript with no build step and no libraries; the
+folder works when copied on its own. Mongolian by default,
 English with the selector or `?lang=en`.
 
 ## Use
@@ -132,6 +140,12 @@ node scripts/test-analytics.cjs
 node scripts/test-homepage.cjs
 ```
 
-## License
+## Credits and license
 
-MIT, see [LICENSE](LICENSE). Copyright 2026 Tsogtgerel Gantumur.
+- Light engine, 2D version and research notes: Ts. Gantumur.
+- 3D version (`ger3d.js`, `light.js` and the 3D parts of `app.js`, `index.html`,
+  `style.css` and the tests): [Khaschuluu](https://github.com/khaschuluu),
+  contributed in pull request #113.
+
+MIT, see [LICENSE](LICENSE). Copyright 2026 Tsogtgerel Gantumur and 2026
+Khaschuluu.

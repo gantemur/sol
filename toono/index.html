@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SPDX-FileCopyrightText: 2026 Tsogtgerel Gantumur
+<!-- SPDX-FileCopyrightText: 2026 Tsogtgerel Gantumur, 2026 Khaschuluu
      SPDX-License-Identifier: MIT -->
 <html lang="mn">
 <head>
@@ -28,9 +28,15 @@
 <main>
   <header>
     <a href="../">← Sol</a>
-    <div class="seg" role="group" aria-label="Хэл / Language">
-      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="header-right">
+      <div class="seg" role="group" aria-label="2D / 3D">
+        <a href="2d/">2D</a>
+        <a href="./" aria-current="page">3D</a>
+      </div>
+      <div class="seg" role="group" aria-label="Хэл / Language">
+        <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </header>
 
@@ -148,6 +154,7 @@
       <p id="error" role="alert"></p>
     </section>
   </div>
+  <p class="credit"><span data-i="madeBy">Бүтээсэн:</span> <a href="https://github.com/khaschuluu" data-i="khas">Хасчулуу</a> · <span data-i="engineBy">Тооцооллын хөдөлгүүр:</span> Ts. Gantumur</p>
 </main>
 </body>
 </html>

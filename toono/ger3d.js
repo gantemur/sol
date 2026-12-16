@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Khaschuluu
 // SPDX-License-Identifier: MIT
 // Three cameras on one cutaway. World axes match engine.js: east, north, up (metres).
 window.Ger3D = function (canvas, controls, enabled, redraw) {
